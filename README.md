@@ -7,30 +7,36 @@ Site estático do druzzo.com.br, empacotado para subir como stack no Swarm.
 - `index.html` — o site completo (arquivo único, versão atual da prévia).
 - `Dockerfile` — imagem Nginx servindo o `index.html`.
 - `nginx.conf` — configuração do Nginx (gzip, cabeçalhos de segurança, sem cache do HTML).
-- `docker-stack.yml` — a stack completa para colar no Portainer.
+- `docker-stack.yml` — a stack completa (v1, sem redirect HTTP → HTTPS).
+- `docker-stack-v2.yml` — a stack a usar: igual à v1, com redirect HTTP → HTTPS.
+- `.github/workflows/docker-publish.yml` — build e push automáticos da imagem para o GHCR a cada push na `main`.
 
 ## Pré-requisitos
 
 - VPS na Hostinger com Docker Swarm ativo e Portainer.
-- Traefik já configurado, na rede Docker externa (o padrão aqui é `traefik`) e com um certresolver Let's Encrypt (o padrão aqui é `letsencrypt`). Se os nomes forem outros, ajuste no `docker-stack.yml` (está marcado no topo do arquivo).
+- Traefik já configurado, na rede Docker externa (o padrão aqui é `traefik`) e com um certresolver Let's Encrypt (o padrão aqui é `letsencrypt`). Se os nomes forem outros, ajuste no `docker-stack-v2.yml` (está marcado no topo do arquivo).
 - DNS: registros `A` de `druzzo.com.br` e `www.druzzo.com.br` apontando para o IP público do VPS. Sem isso o Let's Encrypt não emite o certificado e o domínio continua com erro de certificado.
-- Uma conta no Docker Hub (ou GHCR) para hospedar a imagem, porque o Swarm não faz build: a imagem precisa ser enviada para um registry antes do deploy.
+- A imagem `ghcr.io/devhmedeiros/site-druzzo:latest`, publicada automaticamente pelo GitHub Actions a cada push na `main` (ver Passo 1). O Swarm não faz build: a imagem precisa existir no registry antes do deploy.
 
-## Passo 1 — build e push da imagem
+## Passo 1 — build e push da imagem (automático)
 
-Na pasta, com o Docker logado (`docker login`):
+A cada push na branch `main`, o GitHub Actions builda a imagem e publica em `ghcr.io/devhmedeiros/site-druzzo:latest` (acompanhe na aba **Actions** do repositório). Não precisa buildar na mão.
+
+> O arquivo do workflow (`.github/workflows/docker-publish.yml`) precisa ser subido pela interface web do GitHub (Add file → Upload files), porque a integração do GitHub não tem permissão para criar arquivos de workflow pela API. Depois disso, o build automático passa a funcionar.
+
+Alternativa manual, se preferir (com o Docker logado no GHCR — `echo $TOKEN | docker login ghcr.io -u DevHMedeiros --password-stdin`):
 
 ```bash
-docker build -t SEU_USUARIO/druzzo-site:latest .
-docker push SEU_USUARIO/druzzo-site:latest
+docker build -t ghcr.io/devhmedeiros/site-druzzo:latest .
+docker push ghcr.io/devhmedeiros/site-druzzo:latest
 ```
 
-Troque `SEU_USUARIO` pelo seu usuário do Docker Hub — e use o mesmo nome no `image:` do `docker-stack.yml`.
+Como o repositório é privado, a imagem no GHCR também é privada: no Portainer, cadastre o registry `ghcr.io` em **Registries** (usuário `DevHMedeiros` + um token com permissão `read:packages`), ou deixe o pacote público nas configurações dele no GitHub.
 
 ## Passo 2 — subir a stack no Portainer
 
 1. No Portainer, vá em **Stacks → Add stack**, nome: `druzzo`.
-2. Cole o conteúdo de `docker-stack.yml` (ou selecione "Upload" e envie o arquivo).
+2. Cole o conteúdo de `docker-stack-v2.yml` (ou selecione "Upload" e envie o arquivo).
 3. Clique em **Deploy the stack**.
 4. Aguarde o serviço `druzzo_druzzo-site` ficar com 1/1 réplicas. O Traefik emite o certificado automaticamente quando o DNS já estiver apontando.
 
@@ -41,16 +47,13 @@ Troque `SEU_USUARIO` pelo seu usuário do Docker Hub — e use o mesmo nome no `
 
 ## Atualizar o site depois
 
-1. Substitua o `index.html` por uma nova exportação do site.
-2. Rebuild com uma nova tag e push:
-   ```bash
-   docker build -t SEU_USUARIO/druzzo-site:v2 .
-   docker push SEU_USUARIO/druzzo-site:v2
-   ```
-3. No Portainer, edite a stack trocando a tag da imagem e clique em **Update the stack** (ou, via CLI no manager: `docker service update --image SEU_USUARIO/druzzo-site:v2 druzzo_druzzo-site`).
+1. Substitua o `index.html` por uma nova exportação do site e suba para o GitHub (`git add -A && git commit -m "..." && git push`).
+2. O GitHub Actions builda e publica a nova imagem `latest` automaticamente.
+3. No Portainer, em **Stacks → druzzo → Update the stack** (ou, via CLI no manager: `docker service update --image ghcr.io/devhmedeiros/site-druzzo:latest druzzo_druzzo-site`), para os nós baixarem a imagem nova. Se o serviço estiver com a tag `latest`, pode forçar a atualização com `docker service update --force druzzo_druzzo-site`.
 
 ## Solução de problemas
 
 - **Stack sobe mas o site não abre**: veja se o serviço está na mesma rede do Traefik (`docker service ps druzzo_druzzo-site` e os logs do Traefik).
-- **404 do Traefik**: geralmente é a regra `Host(...)` ou a rede — confira o domínio e o nome da rede no `docker-stack.yml`.
+- **404 do Traefik**: geralmente é a regra `Host(...)` ou a rede — confira o domínio e o nome da rede no `docker-stack-v2.yml`.
 - **Certificado não emitido**: DNS ainda não propagou ou o certresolver está com outro nome. Confira os logs do Traefik.
+- **Imagem não encontrada / acesso negado ao baixar**: confira se o run do Actions terminou e se o Portainer tem o registry `ghcr.io` cadastrado (a imagem é privada enquanto o repositório for privado).
