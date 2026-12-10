@@ -1,0 +1,73 @@
+# ============================================================================
+# Druzzo — stack Docker Swarm para Portainer + Traefik — v2
+# Domínio: druzzo.com.br (e www.druzzo.com.br)
+#
+# DIFERENÇA PARA A v1 (docker-stack.yml, mantida intacta):
+#   + 5 labels: middleware druzzo-redirect (HTTP -> HTTPS, permanente)
+#     e router druzzo-http no entrypoint "web" (porta 80).
+#   Sem isso, quem digitar http://druzzo.com.br não seria redirecionado
+#   para o HTTPS e ficaria sem resposta.
+#
+# RESSALVA: assume que o Traefik tem o entrypoint padrão "web" na porta 80.
+# Se o seu Traefik só define o "websecure", remova as 3 labels do
+# router druzzo-http (as duas do middleware podem ficar, sem uso).
+#
+# ANTES DE SUBIR, AJUSTE SÓ ESTES 3 PONTOS (o resto já está pronto):
+#   1. image .........: troque SEU_USUARIO pelo seu usuário do Docker Hub
+#                      (ou use ghcr.io/SEU_USUARIO/druzzo-site:latest).
+#                      A imagem precisa existir no registry ANTES do deploy:
+#                      o Swarm ignora o bloco "build", então suba a imagem
+#                      com "docker build" + "docker push" (ver README.md).
+#   2. Rede Traefik ..: a rede externa abaixo se chama "traefik". Se a rede
+#                      do seu Traefik tiver outro nome (ex.: "proxy"),
+#                      troque nas 3 ocorrências (networks e
+#                      traefik.docker.network).
+#   3. Certificado ...: o certresolver abaixo é "letsencrypt". Se o seu
+#                      Traefik usa outro nome (ex.: "le" ou "myresolver"),
+#                      troque em traefik.http.routers.druzzo.tls.certresolver.
+#                      O Traefik precisa estar no entrypoint "websecure".
+#
+# DNS: aponte os registros A de druzzo.com.br e www.druzzo.com.br para o
+# IP público do VPS na Hostinger antes (ou logo depois) do deploy, para o
+# Let's Encrypt conseguir emitir o certificado.
+# ============================================================================
+version: "3.8"
+
+services:
+  druzzo-site:
+    image: docker.io/SEU_USUARIO/druzzo-site:latest
+    networks:
+      - traefik
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 1
+        delay: 10s
+        failure_action: rollback
+        order: start-first
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+      labels:
+        - "traefik.enable=true"
+        - "traefik.docker.network=traefik"
+        - "traefik.http.routers.druzzo.rule=Host(`druzzo.com.br`) || Host(`www.druzzo.com.br`)"
+        - "traefik.http.routers.druzzo.entrypoints=websecure"
+        - "traefik.http.routers.druzzo.tls.certresolver=letsencrypt"
+        - "traefik.http.services.druzzo.loadbalancer.server.port=80"
+        - "traefik.http.middlewares.druzzo-redirect.redirectscheme.scheme=https"
+        - "traefik.http.middlewares.druzzo-redirect.redirectscheme.permanent=true"
+        - "traefik.http.routers.druzzo-http.rule=Host(`druzzo.com.br`) || Host(`www.druzzo.com.br`)"
+        - "traefik.http.routers.druzzo-http.entrypoints=web"
+        - "traefik.http.routers.druzzo-http.middlewares=druzzo-redirect"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  traefik:
+    external: true

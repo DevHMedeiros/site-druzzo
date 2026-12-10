@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Druzzo Chat — plataforma omnichannel que reúne WhatsApp, Instagram, Facebook, Telegram, e-mail, SMS e chat do site em um único painel. druzzo.com.br">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230c6248'/%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M12 9h8a11 11 0 0 1 0 22h-8zM17 14.5h2.8a5.5 5.5 0 0 1 0 11H17z'/%3E%3Ccircle cx='32.5' cy='32.5' r='4.6' fill='%23e9a13b' stroke='%230b2b21' stroke-width='2.4'/%3E%3C/svg%3E">
+<title>Druzzo — Chat omnichannel para sua empresa | druzzo.com.br</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b2b21; --ink2:#0e3529;
+  --brand:#0c6248; --brand-d:#084c38; --accent:#e9a13b; --accent-ink:#f0b95c; --live:#1e9e63;
+  --paper:#f4f6f4; --card:#fff; --text:#1a2420; --muted:#57665e;
+  --line:#dde4de; --radius:20px;
+  --shadow:0 24px 60px -24px rgba(11,43,33,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,sans-serif;color:var(--text);background:var(--paper);line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.display{font-family:'Sora',sans-serif;line-height:1.12;letter-spacing:-.02em}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:13px 26px;border-radius:999px;
+  font-weight:800;font-size:15.5px;text-decoration:none;border:1.5px solid transparent;transition:transform .18s,box-shadow .18s,background .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px -12px rgba(8,76,56,.5)}
+.btn-primary:hover{background:var(--brand-d)}
+header .btn-primary,.hero .btn-primary{background:var(--accent);color:#2e2005;box-shadow:none}
+header .btn-primary:hover,.hero .btn-primary:hover{background:#dd9427}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{border-color:#fff}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-outline{background:#fff;color:var(--text);border-color:var(--line)}
+.grad-text{color:var(--brand)}
+.hero .grad-text,.contact .grad-text{color:var(--accent-ink)}
+section{padding:96px 0}
+.sec-head{max-width:720px;margin-bottom:52px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head h2{font-size:clamp(30px,4.4vw,46px);margin:0 0 16px}
+.sec-head p{color:var(--muted);font-size:17.5px;margin:0}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--brand-d);
+  background:#e4efe7;border:1px solid #c6dccf;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:60;background:rgba(9,38,29,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;gap:26px;min-height:72px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;flex:none;padding:8px 0}
+.logo svg{width:40px;height:40px;flex:none}
+.logo-name{font-family:'Sora';font-weight:800;font-size:25px;letter-spacing:-.03em;line-height:1}
+.logo-name .dot{color:var(--accent)}
+.logo-sub{display:block;font-family:'Manrope';font-weight:700;font-size:10.5px;letter-spacing:.22em;color:#9db4a6;margin-top:3px}
+.nav-links{display:flex;gap:21px;margin-left:auto}
+.nav-links a{color:#d8e4dc;text-decoration:none;font-weight:700;font-size:15px;padding:10px 2px}
+.nav-links a:hover{color:#fff}
+.nav-cta{margin-left:6px;flex:none}
+.nav-cta .btn{min-height:46px;padding:10px 22px}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid rgba(255,255,255,.3);border-radius:12px;
+  width:46px;height:46px;color:#fff;font-size:20px;align-items:center;justify-content:center}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);
+  color:#fff;padding:84px 0 96px;overflow:hidden;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero .tag{background:rgba(233,161,59,.14);border-color:rgba(233,161,59,.45);color:#f0c98a}
+.hero h1{font-size:clamp(40px,5.6vw,64px);font-weight:800;margin:0 0 22px}
+.hero p.lead{color:#c7d8cd;font-size:19px;margin:0 0 34px;max-width:540px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.hero-note{color:#87a08f;font-size:14px;font-weight:600;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hero-note .sep{opacity:.5}
+.hero-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:38px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;font-weight:700;font-size:13.5px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#edf4ef}
+.chip i{width:9px;height:9px;border-radius:3px;flex:none}
+
+/* inbox mockup */
+.inbox{background:#fff;color:var(--text);border-radius:24px;box-shadow:0 50px 110px -30px rgba(0,0,0,.65);overflow:hidden;text-align:left}
+.inbox-top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);background:#fafbfa}
+.inbox-top .dots{display:flex;gap:6px}
+.inbox-top .dots i{width:11px;height:11px;border-radius:50%}
+.inbox-top strong{font-family:'Sora';font-size:14.5px}
+.inbox-top .live{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#0e7a4c}
+.inbox-top .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 4px rgba(30,158,99,.22)}
+.inbox-body{display:grid;grid-template-columns:196px 1fr;min-height:392px}
+.conv-list{border-right:1px solid var(--line);background:#fafbfa;padding:10px}
+.conv{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:14px;padding:11px 10px;align-items:flex-start}
+.conv:hover{background:#eef3ee}
+.conv.active{background:#e4efe7}
+.avatar{width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;position:relative}
+.avatar .chan{position:absolute;right:-4px;bottom:-4px;width:16px;height:16px;border-radius:5px;border:2px solid #fff}
+.conv-meta{min-width:0;flex:1}
+.conv-meta b{display:block;font-size:13.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv-meta span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv time{font-size:11px;color:#8a9a90;font-weight:700;flex:none}
+.unread{background:var(--brand);color:#fff;font-size:10.5px;font-weight:800;border-radius:999px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px}
+.chat-pane{display:flex;flex-direction:column}
+.chat-head{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px}
+.chat-head b{font-size:15px;display:block;line-height:1.2}
+.chat-head span{font-size:12.5px;color:var(--muted);font-weight:600}
+.chat-head .assign{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--brand-d);background:#e4efe7;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.chat-msgs{flex:1;padding:18px;display:flex;flex-direction:column;gap:10px;background:#f7faf7}
+.msg{max-width:82%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.45}
+.msg.in{background:#edf1ed;border-bottom-left-radius:5px;align-self:flex-start}
+.msg.out{background:var(--brand);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.msg small{display:block;font-size:10.5px;opacity:.65;margin-top:4px;font-weight:700}
+.quick{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 4px}
+.quick button{border:1.5px dashed #b9d2c2;background:#f4f9f5;color:var(--brand-d);font-weight:800;font-size:12.5px;
+  border-radius:999px;padding:8px 14px;min-height:38px}
+.quick button:hover{background:#e4efe7}
+.chat-input{display:flex;gap:10px;padding:12px 18px 18px}
+.chat-input input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:0 18px;font:inherit;font-size:14px;min-height:46px;min-width:0}
+.chat-input input:focus{outline:2px solid var(--brand);outline-offset:1px}
+.send-btn{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:var(--brand);color:#fff;font-size:18px;display:grid;place-items:center}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:70px;padding-top:38px;border-top:1px solid rgba(255,255,255,.12)}
+.hero-stats b{font-family:'Sora';font-size:32px;display:block;line-height:1.1}
+.hero-stats span{color:#9db4a6;font-weight:600;font-size:14px}
+
+/* ---------- channels ---------- */
+.chan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.chan-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s,box-shadow .2s}
+.chan-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.chan-ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff;margin-bottom:18px}
+.chan-ico svg{width:27px;height:27px}
+.chan-card h3{margin:0 0 8px;font-size:19px}
+.chan-card p{margin:0;color:var(--muted);font-size:15px}
+
+/* ---------- features ---------- */
+.features{background:var(--ink2);color:#fff;position:relative;overflow:hidden}
+.features .wrap{position:relative}
+.features .sec-head p{color:#b9ccc0}
+.features .tag{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#bfe3d2}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);border-radius:var(--radius);padding:30px}
+.feat .num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);font-weight:600}
+.feat h3{margin:14px 0 9px;font-size:19.5px}
+.feat p{margin:0;color:#b9ccc0;font-size:15px}
+
+/* ---------- WhatsApp API + VoIP ---------- */
+.wa{background:#fff}
+.api-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.api-panel{border:1.5px solid var(--line);border-radius:24px;padding:32px;background:var(--paper);display:flex;flex-direction:column}
+.api-panel.official{border-color:#9fc7b2;background:#f0f6f1}
+.api-panel.unofficial{border-color:#ecc27e;background:#fdf8ec}
+.api-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
+.api-panel h3{margin:0;font-size:23px}
+.api-sub{display:block;font-family:'Manrope';font-size:13.5px;font-weight:700;color:var(--muted);margin-top:4px;letter-spacing:0}
+.api-badge{flex:none;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  padding:7px 13px;border-radius:999px;white-space:nowrap}
+.official .api-badge{background:var(--brand);color:#fff}
+.unofficial .api-badge{background:#b42318;color:#fff}
+.api-panel>p{color:#3d4c43;margin:0 0 20px;font-size:15.5px}
+.api-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px}
+.api-list li{display:flex;gap:11px;font-size:15px;font-weight:600;color:var(--text)}
+.api-list li::before{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
+  font-weight:800;font-size:13px;margin-top:1px}
+.official .api-list li::before{content:"✓";background:#d8ecdf;color:#0e7a4c}
+.unofficial .api-list li::before{content:"!";background:#fbe3c2;color:#9a5b06}
+.api-note{margin-top:auto;padding-top:22px}
+.api-note p{margin:0;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
+.api-alert{margin-top:auto;padding-top:22px}
+.api-alert p{margin:0;background:#fdf0d7;border:1.5px solid #e9a13b;color:#5f4205;border-radius:16px;
+  padding:18px 20px;font-size:15px;font-weight:700;line-height:1.55}
+.api-alert strong{color:#8a4b00}
+.voip{margin-top:22px;background:var(--ink);color:#fff;border-radius:24px;padding:38px;
+  display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.voip-ico{width:58px;height:58px;border-radius:17px;background:var(--accent);display:grid;place-items:center;margin-bottom:20px}
+.voip-ico svg{width:29px;height:29px}
+.voip h3{margin:0 0 12px;font-size:clamp(24px,3vw,31px)}
+.voip p{margin:0;color:#c7d8cd;font-size:16px}
+.voip-benefits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.voip-benefits li{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.13)}
+.voip-benefits li:first-child{padding-top:2px}
+.voip-benefits li:last-child{border-bottom:0;padding-bottom:2px}
+.voip-benefits b{display:block;font-family:'Sora';font-size:16.5px;margin-bottom:3px}
+.voip-benefits span{color:#b9ccc0;font-size:14.5px}
+
+/* ---------- how / split ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+
+/* ---------- cena animada: canais em órbita (inspirada no OriginKit) ---------- */
+.orbit-scene{position:relative;aspect-ratio:1/1;border-radius:26px;overflow:hidden;background:var(--ink);
+  box-shadow:var(--shadow);container-type:inline-size;color:#fff}
+.orbit-stage{position:absolute;inset:0;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .3s ease-out;
+  background-image:radial-gradient(rgba(255,255,255,.08) 1.2px,transparent 1.3px);background-size:24px 24px}
+.orbit-disc{position:absolute;left:50%;top:45%;width:84cqw;height:84cqw;margin:-42cqw 0 0 -42cqw;
+  border-radius:50%;background:var(--ink2)}
+.orbit-ring{position:absolute;left:50%;top:45%;border-radius:50%;border:1.5px dashed rgba(255,255,255,.22)}
+.ring-outer{width:76cqw;height:76cqw;margin:-38cqw 0 0 -38cqw;animation:orbit-spin 52s linear infinite}
+.ring-inner{width:54cqw;height:54cqw;margin:-27cqw 0 0 -27cqw;animation:orbit-spin-rev 38s linear infinite}
+.orbit-comet{position:absolute;left:50%;top:45%;border-radius:50%;pointer-events:none}
+.comet-outer{width:76cqw;height:76cqw;margin:-38cqw 0 0 -38cqw;animation:orbit-spin 11s linear infinite}
+.comet-inner{width:54cqw;height:54cqw;margin:-27cqw 0 0 -27cqw;animation:orbit-spin-rev 8s linear infinite}
+.orbit-comet i{position:absolute;left:50%;top:0;width:2.4cqw;height:2.4cqw;min-width:8px;min-height:8px;
+  margin:-1.2cqw 0 0 -1.2cqw;border-radius:50%;background:var(--accent)}
+.comet-inner i{background:#7fd6a8}
+.orbit-chip{position:absolute;left:50%;top:50%}
+.ring-outer .orbit-chip{width:11.5cqw;height:11.5cqw;margin:-5.75cqw 0 0 -5.75cqw;
+  transform:rotate(var(--a)) translateY(-38cqw) rotate(calc(-1 * var(--a)))}
+.ring-inner .orbit-chip{width:10cqw;height:10cqw;margin:-5cqw 0 0 -5cqw;
+  transform:rotate(var(--a)) translateY(-27cqw) rotate(calc(-1 * var(--a)))}
+.orbit-chip i{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:30%;
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 28px -12px rgba(0,0,0,.55)}
+.ring-outer .orbit-chip i{animation:orbit-spin-rev 52s linear infinite}
+.ring-inner .orbit-chip i{animation:orbit-spin 38s linear infinite}
+.orbit-chip svg{width:52%;height:52%}
+.orbit-badge{position:absolute;top:-7%;right:-7%;min-width:34%;height:34%;padding:0 4%;border-radius:999px;
+  background:var(--accent);color:#2e2005;font-style:normal;font-weight:800;font-size:clamp(10px,2.6cqw,14px);
+  display:grid;place-items:center;border:2px solid var(--ink);animation:badge-pop 2.8s ease-in-out infinite}
+.orbit-hub{position:absolute;left:50%;top:45%;width:27cqw;height:27cqw;margin:-13.5cqw 0 0 -13.5cqw;z-index:3}
+.hub-pulse{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(233,161,59,.55);
+  animation:hub-sonar 3.6s ease-out infinite}
+.hub-pulse.p2{animation-delay:1.8s}
+.hub-card{position:absolute;inset:0;background:#fff;color:var(--ink);border-radius:26%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.6);animation:hub-float 5s ease-in-out infinite}
+.hub-card svg{width:38%;height:38%}
+.hub-card b{font-family:'Sora';font-size:clamp(12px,3.4cqw,19px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.hub-card span{font-size:clamp(8.5px,2.1cqw,11.5px);font-weight:700;color:var(--muted);white-space:nowrap;text-align:center}
+.orbit-bubble{position:absolute;z-index:4;background:#fff;color:var(--text);border-radius:16px;
+  padding:2.6cqw 3.4cqw;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);opacity:0;max-width:46cqw;
+  animation:bubble-cycle 12s ease-in-out infinite}
+.orbit-bubble small{display:flex;align-items:center;gap:6px;font-weight:800;font-size:clamp(9px,2.2cqw,11.5px);
+  letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.orbit-bubble small i{width:8px;height:8px;border-radius:3px;flex:none}
+.orbit-bubble p{margin:2px 0 0;font-weight:700;font-size:clamp(11.5px,2.9cqw,15px);line-height:1.35}
+.bubble-1{left:4.5cqw;top:5cqw;opacity:1}
+.bubble-2{right:4.5cqw;top:9cqw;animation-delay:4s}
+.bubble-3{left:4.5cqw;bottom:15cqw;animation-delay:8s}
+.typing{display:inline-flex;gap:4px;vertical-align:middle;margin-left:2px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--brand);animation:typing-dot 1.2s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.orbit-bar{position:absolute;left:4.5cqw;right:4.5cqw;bottom:4.5cqw;z-index:4;display:flex;align-items:center;
+  gap:10px;background:#123b2d;border:1px solid rgba(255,255,255,.14);border-radius:999px;
+  padding:2.8cqw 4cqw;font-weight:700;font-size:clamp(11.5px,2.9cqw,15px)}
+.orbit-bar .live-dot{width:9px;height:9px;border-radius:50%;background:#2fd07f;flex:none;animation:live-pulse 2s ease-in-out infinite}
+.orbit-bar b{margin-left:auto;color:var(--accent-ink);white-space:nowrap}
+.orbit-scene:hover .orbit-ring,.orbit-scene:hover .orbit-chip i,.orbit-scene:hover .orbit-comet{animation-play-state:paused}
+@keyframes orbit-spin{to{transform:rotate(360deg)}}
+@keyframes orbit-spin-rev{to{transform:rotate(-360deg)}}
+@keyframes hub-sonar{0%{transform:scale(.82);opacity:.7}70%{opacity:0}100%{transform:scale(1.75);opacity:0}}
+@keyframes hub-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes badge-pop{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes live-pulse{0%,100%{box-shadow:0 0 0 0 rgba(47,208,127,.45)}50%{box-shadow:0 0 0 6px rgba(47,208,127,0)}}
+@keyframes typing-dot{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-3px);opacity:1}}
+@keyframes bubble-cycle{
+  0%{opacity:0;transform:translateY(10px) scale(.96)}
+  4%{opacity:1;transform:translateY(0) scale(1)}
+  27%{opacity:1;transform:translateY(0) scale(1)}
+  33%,100%{opacity:0;transform:translateY(-8px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){
+  .orbit-scene *{animation:none!important}
+  .orbit-bubble{opacity:0}.bubble-1{opacity:1}
+}
+.steps{display:flex;flex-direction:column;gap:8px;margin-top:34px}
+.step{display:flex;gap:18px;padding:20px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.step-n{width:42px;height:42px;flex:none;border-radius:13px;background:var(--brand);color:#fff;font-family:'Sora';
+  font-weight:800;display:grid;place-items:center;font-size:17px}
+.step h3{margin:2px 0 4px;font-size:17px}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* ---------- dev ---------- */
+.dev{background:#eef3ee}
+.code{background:var(--ink);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.code-top{display:flex;align-items:center;gap:8px;padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.1);color:#9db4a6;font-size:13px;font-weight:700}
+.code-top i{width:11px;height:11px;border-radius:50%}
+.code pre{margin:0;padding:24px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.75;color:#e6efe9}
+.code .k{color:#e9c46a}.code .s{color:#9bd8b4}.code .c{color:#7e948a}
+.dev-list{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.dev-list li{display:flex;gap:12px;font-weight:600;color:var(--text)}
+.dev-list li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:8px;background:#ddeee3;color:#0e7a4c;
+  display:grid;place-items:center;font-weight:800;font-size:14px;margin-top:1px}
+
+/* ---------- LGPD ---------- */
+.lgpd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.lgpd-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.lgpd-card .ico{font-size:26px;margin-bottom:14px;display:block}
+.lgpd-card h3{margin:0 0 8px;font-size:17.5px}
+.lgpd-card p{margin:0;color:var(--muted);font-size:14.5px}
+.rights{margin-top:44px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px}
+.rights h3{margin:0 0 6px;font-size:21px}
+.rights>p{color:var(--muted);margin:0 0 20px}
+.rights ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 28px}
+.rights li{display:flex;gap:10px;font-weight:600;font-size:15px}
+.rights li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--brand);margin-top:9px}
+
+/* ---------- FAQ / contact ---------- */
+.faq{max-width:820px;margin-inline:auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.faq summary{cursor:pointer;font-weight:800;font-size:16.5px;padding:20px 24px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:'Sora';font-size:24px;color:var(--brand);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 24px 22px;color:var(--muted)}
+.contact{background:var(--ink);color:#fff}
+.contact .sec-head p{color:#b9ccc0}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
+.contact-info p{color:#b9ccc0;font-size:17px}
+.contact-info ul{list-style:none;padding:0;margin:28px 0;display:flex;flex-direction:column;gap:16px}
+.contact-info li{display:flex;gap:13px;align-items:flex-start;font-weight:600}
+.contact-info .ico{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;font-size:17px}
+.contact-info small{display:block;color:#87a08f;font-weight:600}
+form.demo{background:#fff;color:var(--text);border-radius:24px;padding:34px;box-shadow:var(--shadow)}
+form.demo h3{margin:0 0 6px;font-size:23px}
+form.demo>p{color:var(--muted);margin:0 0 24px;font-size:15px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:800;font-size:14px;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:13px 15px;
+  font:inherit;font-size:15px;min-height:50px;background:#fafbfa;color:var(--text)}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:transparent}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.consent{display:flex;gap:12px;align-items:flex-start;background:#f0f3f0;border:1px solid var(--line);
+  border-radius:14px;padding:15px 17px;font-size:13.5px;color:var(--muted);cursor:pointer;margin-bottom:20px}
+.consent input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--brand-d)}
+.consent a{color:var(--brand-d);font-weight:800}
+form.demo .btn{width:100%;justify-content:center}
+.form-ok{display:none;background:#e6faf1;border:1px solid #a9e8cb;color:#067a52;border-radius:14px;
+  padding:15px 17px;font-weight:700;font-size:14.5px;margin-top:16px}
+.form-ok.show{display:block}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:#9db4a6;padding:64px 0 40px;border-top:1px solid rgba(255,255,255,.08)}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px;margin-bottom:48px}
+.foot-grid p{font-size:14.5px;max-width:320px}
+.foot-grid h4{color:#fff;font-family:'Sora';font-size:15px;margin:4px 0 16px}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.foot-grid ul a,.foot-grid ul button{color:#9db4a6;text-decoration:none;font-weight:600;font-size:14.5px;
+  background:none;border:0;padding:7px 0;text-align:left;display:inline-block;min-height:36px}
+.foot-grid ul a:hover,.foot-grid ul button:hover{color:#fff}
+.foot-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:26px;
+  border-top:1px solid rgba(255,255,255,.09);font-size:13.5px}
+
+/* ---------- cookie banner & modals ---------- */
+.cookie-banner{position:fixed;left:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:90;width:min(430px,calc(100vw - 32px));background:#fff;border-radius:22px;box-shadow:0 34px 80px -20px rgba(10,26,20,.45);
+  padding:26px;border:1px solid var(--line);transform:translateY(24px);opacity:0;pointer-events:none;transition:.35s}
+.cookie-banner.show{transform:none;opacity:1;pointer-events:auto}
+.cookie-banner h3{margin:0 0 9px;font-size:19px;display:flex;align-items:center;gap:10px}
+.cookie-banner p{margin:0 0 20px;color:var(--muted);font-size:14px}
+.cookie-banner p a{color:var(--brand-d);font-weight:800}
+.cookie-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cookie-actions .btn{min-height:46px;padding:10px 19px;font-size:14px;flex:1;justify-content:center;white-space:nowrap}
+.modal-back{position:fixed;inset:0;z-index:100;background:rgba(10,26,20,.62);backdrop-filter:blur(5px);
+  display:none;align-items:center;justify-content:center;padding:18px}
+.modal-back.open{display:flex}
+.modal{background:#fff;border-radius:24px;width:min(680px,100%);max-height:min(86vh,860px);display:flex;flex-direction:column;overflow:hidden}
+.modal.wide{width:min(820px,100%)}
+.modal-head{display:flex;align-items:center;gap:14px;padding:24px 28px 18px;border-bottom:1px solid var(--line)}
+.modal-head h3{margin:0;font-size:22px}
+.modal-head p{margin:3px 0 0;color:var(--muted);font-size:13.5px}
+.modal-close{margin-left:auto;flex:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;font-size:18px;display:grid;place-items:center}
+.modal-body{padding:24px 28px;overflow-y:auto}
+.modal-foot{padding:18px 28px 24px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+.modal-foot .btn{min-height:48px;flex:1;justify-content:center}
+.pref{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line)}
+.pref:last-child{border-bottom:0}
+.pref h4{margin:0 0 4px;font-size:16px;font-family:'Sora'}
+.pref p{margin:0;color:var(--muted);font-size:14px}
+.switch{margin-left:auto;flex:none;position:relative;width:54px;height:32px}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;border-radius:999px;background:#cbd8ce;transition:.2s}
+.switch i::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.switch input:checked + i{background:var(--brand)}
+.switch input:checked + i::after{transform:translateX(22px)}
+.switch input:disabled{cursor:not-allowed}
+.switch input:disabled + i{opacity:.55}
+.legal h4{font-family:'Sora';font-size:17px;margin:26px 0 8px}
+.legal h4:first-child{margin-top:0}
+.legal p,.legal li{color:#37473e;font-size:15px}
+.legal ul{padding-left:20px}
+.legal table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+.legal th,.legal td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.legal th{background:#f0f3f0}
+.toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);z-index:120;background:var(--ink);color:#fff;font-weight:700;font-size:14.5px;
+  padding:14px 24px;border-radius:999px;box-shadow:var(--shadow);transition:.35s;max-width:calc(100vw - 32px);text-align:center;
+  opacity:0;pointer-events:none;visibility:hidden}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+/* ---------- responsive ---------- */
+@media(max-width:1020px){
+  .hero-grid,.split,.contact-grid{grid-template-columns:1fr;gap:44px}
+  .api-grid,.voip{grid-template-columns:1fr}
+  .voip{gap:28px}
+  .chan-grid,.feat-grid{grid-template-columns:repeat(2,1fr)}
+  .lgpd-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--ink);flex-direction:column;
+    gap:2px;padding:14px 20px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 4px}
+  .menu-btn{display:flex}
+  .nav-cta{display:none}
+  section{padding:72px 0}
+}
+@media(max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  .hero{padding:52px 0 64px}
+  .inbox-body{grid-template-columns:1fr;min-height:0}
+  .conv-list{display:flex;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:10px}
+  .code pre{white-space:pre-wrap;word-break:break-word;font-size:12.5px;padding:18px}
+  .conv{flex:none;width:auto;padding:8px}
+  .conv-meta,.conv time{display:none}
+  .chan-grid,.feat-grid,.lgpd-grid,.rights ul{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .field-row{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:30px}
+  .cookie-banner{left:16px;padding:20px}
+  .cookie-banner p{font-size:13.5px;margin-bottom:14px}
+  .cookie-actions .btn{flex:1 1 40%;padding:10px 8px;font-size:13px}
+  .cookie-actions .btn-primary{flex:1 1 100%}
+  form.demo{padding:26px 22px}
+  .api-panel,.voip{padding:26px 22px}
+  .api-top{flex-direction:column;gap:10px}
+  .modal-head,.modal-body,.modal-foot{padding-left:20px;padding-right:20px}
+  .legal table{font-size:12.5px}
+}
+</style>
+</head>
+<body>
+<!-- Logo Druzzo: símbolo "D" em balão de conversa com ponto de notificação -->
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#inicio" aria-label="Druzzo — página inicial">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0c6248"/><path fill="#fff" fill-rule="evenodd" d="M12 9h8a11 11 0 0 1 0 22h-8zM17 14.5h2.8a5.5 5.5 0 0 1 0 11H17z"/><circle cx="32.5" cy="32.5" r="4.6" fill="#e9a13b" stroke="#0b2b21" stroke-width="2.4"/></svg>
+      <span><span class="logo-name">druzzo<span class="dot">.</span></span><span class="logo-sub">DRUZZO.COM.BR</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+      <a href="#canais">Canais</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#whatsapp-voip">WhatsApp e VoIP</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#desenvolvedores">API</a>
+      <a href="#privacidade">Privacidade e LGPD</a>
+    </nav>
+    <div class="nav-cta"><a class="btn btn-primary" href="#contato">Solicitar demonstração</a></div>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="tag">Druzzo Chat · atendimento omnichannel</span>
+        <h1>Todos os canais.<br><span class="grad-text">Uma só conversa.</span></h1>
+        <p class="lead">A Druzzo é uma empresa de tecnologia voltada para aplicações de comunicação. Com o <strong>Druzzo Chat</strong>, sua equipe atende WhatsApp, Instagram, Facebook, Telegram, e-mail, SMS e o chat do seu site em um único painel — sem trocar de aba, sem perder contexto.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#contato">Falar com especialista →</a>
+          <a class="btn btn-ghost" href="#canais">Ver os canais</a>
+        </div>
+        <div class="hero-note"><span>Implantação assistida</span><span class="sep">•</span><span>Suporte em português</span><span class="sep">•</span><span>Alinhado à LGPD</span></div>
+        <div class="hero-chips" aria-label="Canais integrados">
+          <span class="chip"><i style="background:#25d366"></i>WhatsApp</span>
+          <span class="chip"><i style="background:#e1306c"></i>Instagram</span>
+          <span class="chip"><i style="background:#1877f2"></i>Facebook</span>
+          <span class="chip"><i style="background:#229ed9"></i>Telegram</span>
+          <span class="chip"><i style="background:#c07f14"></i>Site</span>
+          <span class="chip"><i style="background:#f5a623"></i>E-mail</span>
+          <span class="chip"><i style="background:#3e7cb1"></i>SMS</span>
+        </div>
+      </div>
+
+      <!-- Painel demonstrativo interativo -->
+      <div class="inbox" aria-label="Demonstração do painel Druzzo Chat">
+        <div class="inbox-top">
+          <span class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
+          <strong>Druzzo Chat — Caixa de entrada</strong>
+          <span class="live">Ao vivo</span>
+        </div>
+        <div class="inbox-body">
+          <div class="conv-list" id="convList" role="tablist" aria-label="Conversas por canal"></div>
+          <div class="chat-pane">
+            <div class="chat-head">
+              <span class="avatar" id="chatAvatar" style="background:#25d366">M</span>
+              <span><b id="chatName">Mariana Costa</b><span id="chatChan">via WhatsApp</span></span>
+              <span class="assign" id="chatAssign">Atribuído a você</span>
+            </div>
+            <div class="chat-msgs" id="chatMsgs"></div>
+            <div class="quick" aria-label="Respostas salvas">
+              <button type="button" data-quick="Olá! Obrigado pelo contato. Como posso ajudar?">👋 Saudação</button>
+              <button type="button" data-quick="Claro! Vou verificar e já retorno com as informações.">⏳ Verificando</button>
+              <button type="button" data-quick="Perfeito, ficou agendado. Qualquer dúvida, é só chamar por aqui!">✅ Confirmar</button>
+            </div>
+            <form class="chat-input" id="chatForm">
+              <input id="chatText" type="text" placeholder="Escreva uma resposta…" aria-label="Escreva uma resposta" autocomplete="off">
+              <button class="send-btn" type="submit" aria-label="Enviar mensagem">➤</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div><b>9</b><span>canais em um só painel</span></div>
+      <div><b>+10</b><span>idiomas suportados</span></div>
+      <div><b>1</b><span>caixa de entrada para a equipe</span></div>
+      <div><b>24/7</b><span>conversas organizadas e rastreáveis</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CANAIS ================= -->
+<section id="canais">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="tag">Canais integrados</span>
+      <h2>Seu cliente fala onde quiser.<br>Você responde de um lugar só.</h2>
+      <p>Conecte os canais que sua empresa já usa e centralize todo o atendimento no Druzzo Chat, com histórico completo de cada conversa.</p>
+    </div>
+    <div class="chan-grid">
+      <article class="chan-card reveal"><span class="chan-ico" style="background:#25d366"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1.5-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.3C10.5 16.3 7.7 13.5 7.2 8.5 7 7 8 5.8 9.5 5.5l1 2.5L9 9.5z" fill="#fff" stroke="none"/></svg></span>
+        <h3>WhatsApp</h3><p>Conecte sua conta comercial do WhatsApp e gerencie todas as conversas no painel, com vários atendentes no mesmo número.</p></article>
+      <article class="chan-card reveal"><span class="chan-ico" style="background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff" stroke="none"/></svg></span>
+        <h3>Instagram</h3><p>Conecte seu perfil do Instagram e responda às mensagens diretas sem sair do Druzzo Chat.</p></article>
+      <article class="chan-card reveal"><span class="chan-ico" style="background:#1877f2"><svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8h3V4.5h-3c-2.2 0-4 1.8-4 4V11H7v3.5h3V21h3.5v-6.5h3l.5-3.5h-3.5V8.7c0-.4.3-.7.5-.7z"/></svg></span>
+        <h3>Facebook</h3><p>Conecte suas páginas do Facebook e comece a responder às mensagens diretas da página em equipe.</p></article>
+      <article class="chan-card reveal"><span class="chan-ico" style="background:#229ed9"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21.9 4.4 18.8 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-5.6L20 5.9c.4-.4-.1-.6-.7-.2L6.6 13.7 1.2 12c-1.2-.4-1.2-1.2.2-1.7l21-8.1c1-.4 1.8.2 1.5 2.2z" transform="scale(.92) translate(1,1)"/></svg></span>
+        <h3>Telegram</h3><p>Conecte seu bot do Telegram e responda aos clientes diretamente em um único painel.</p></article>
+      <article class="chan-card reveal"><span class="chan-ico" style="background:var(--brand)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span>
+        <h3>Website</h3><p>Widget de chat ao vivo no seu site, com SDK para identificar o usuário e oferecer suporte contextual.</p></article>
+      <article class="chan-card reveal"><span class="chan-ico" style="background:#1a2420"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 4l6.2 8.3L4.4 20h2.5l4.6-6 3.6 6H20l-6.5-8.7L19.2 4h-2.5l-4.2 5.5L9.2 4H4z"/></svg></span>
+        <h3>Twitter / X</h3><p>Conecte seus perfis e responda às mensagens diretas ou aos tweets em que sua empresa é mencionada.</p></article>
+      <article class="chan-card reveal"><span class="chan-ico" style="background:#f5a623"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+        <h3>E-mail</h3><p>Encaminhe as dúvidas recebidas por e-mail para o Druzzo Chat e visualize tudo no painel integrado.</p></article>
+      <article class="chan-card reveal"><span class="chan-ico" style="background:#3e7cb1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="3"/></svg></span>
+        <h3>SMS</h3><p>Conecte sua conta Twilio SMS e responda às consultas por SMS direto da caixa de entrada.</p></article>
+      <article class="chan-card reveal"><span class="chan-ico" style="background:#084c38"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+        <h3>Canal API</h3><p>Crie canais de comunicação personalizados usando nosso canal API e conecte qualquer sistema próprio.</p></article>
+    </div>
+  </div>
+</section>
+<!-- ================= RECURSOS ================= -->
+<section class="features" id="recursos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Recursos do Druzzo Chat</span>
+      <h2>Produtividade para quem atende,<br>experiência para quem é atendido</h2>
+      <p>Automação e organização para a equipe responder mais rápido — sem perder o toque humano.</p>
+    </div>
+    <div class="feat-grid">
+      <article class="feat reveal"><span class="num">01</span><h3>Respostas salvas</h3><p>Melhore a taxa de resposta adicionando respostas prontas para as perguntas frequentes. Um clique e a mensagem está enviada — experimente no painel demonstrativo acima.</p></article>
+      <article class="feat reveal"><span class="num">02</span><h3>Atribuição automática</h3><p>O Druzzo Chat atribui cada conversa de forma inteligente aos agentes com acesso à caixa de entrada, conforme disponibilidade e carga de trabalho.</p></article>
+      <article class="feat reveal"><span class="num">03</span><h3>Continuidade da conversa</h3><p>Se o cliente informar o e-mail no widget do site, ele recebe uma mensagem com o nome do agente e pode continuar a conversa pelo e-mail, sem começar do zero.</p></article>
+      <article class="feat reveal"><span class="num">04</span><h3>Suporte multilíngue</h3><p>Interface e atendimento em mais de 10 idiomas, para equipes e clientes em qualquer lugar do mundo.</p></article>
+      <article class="feat reveal"><span class="num">05</span><h3>API e webhooks poderosos</h3><p>Amplie a capacidade da plataforma usando as APIs e os webhooks do Druzzo Chat e conecte seu CRM, ERP ou sistema interno.</p></article>
+      <article class="feat reveal"><span class="num">06</span><h3>Integração com Slack</h3><p>Integração nativa com o Slack: gerencie suas conversas de atendimento sem precisar entrar no painel.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHATSAPP: API OFICIAL, NÃO OFICIAL E VOIP ================= -->
+<section class="wa" id="whatsapp-voip">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">WhatsApp Business e ligações VoIP</span>
+      <h2>Mensagem ou ligação, <span class="grad-text">sem colocar seu número em risco</span></h2>
+      <p>No Druzzo Chat, o WhatsApp da sua empresa pode ser conectado de duas formas: pela <strong>API oficial da Meta</strong> ou por uma <strong>API não oficial</strong>. A escolha parece um detalhe técnico, mas afeta diretamente a segurança do seu número, a estabilidade do atendimento e a capacidade de crescer. E quando o texto não resolve, sua equipe também pode fazer <strong>ligações VoIP</strong> — chamadas de voz pela internet — dentro da mesma rotina de atendimento.</p>
+    </div>
+
+    <div class="api-grid">
+      <article class="api-panel official reveal">
+        <div class="api-top">
+          <h3>API oficial da Meta<span class="api-sub">WhatsApp Business Platform, a conexão homologada pela Meta</span></h3>
+          <span class="api-badge">Recomendada</span>
+        </div>
+        <p>É o caminho oficial para empresas atenderem pelo WhatsApp em escala. O número é registrado na plataforma da Meta e opera dentro das regras dela, com a equipe inteira atendendo pelo painel do Druzzo Chat.</p>
+        <ul class="api-list">
+          <li><span><strong>Menor risco de bloqueio:</strong> o número trabalha dentro das políticas oficiais da Meta, sem atalhos que possam ser detectados como uso indevido.</span></li>
+          <li><span><strong>Estabilidade de verdade:</strong> a conexão não depende de um celular ligado nem de uma sessão do WhatsApp Web aberta.</span></li>
+          <li><span><strong>Vários atendentes no mesmo número,</strong> com histórico completo e organizado em um único painel.</span></li>
+          <li><span><strong>Modelos de mensagem aprovados</strong> para retomar conversas, enviar avisos e notificações com o consentimento do cliente.</span></li>
+          <li><span><strong>Crescimento com previsibilidade:</strong> qualidade e limites do número acompanhados na própria plataforma da Meta.</span></li>
+        </ul>
+        <div class="api-note"><p>Requer a verificação da empresa junto à Meta e pode envolver custos por conversa cobrados pela própria Meta, conforme a categoria da mensagem. A Druzzo acompanha você em toda a configuração.</p></div>
+      </article>
+
+      <article class="api-panel unofficial reveal">
+        <div class="api-top">
+          <h3>API não oficial<span class="api-sub">Automação sobre o WhatsApp Web, sem autorização da Meta</span></h3>
+          <span class="api-badge">Risco alto</span>
+        </div>
+        <p>São soluções que simulam o uso do WhatsApp Web para automatizar o envio e o recebimento de mensagens. Elas não são autorizadas pela Meta e funcionam fora dos termos de uso da plataforma — por isso, o risco é bem maior.</p>
+        <ul class="api-list">
+          <li><span><strong>Risco maior de bloqueio do número,</strong> inclusive de forma permanente, com a perda do número que seus clientes conhecem.</span></li>
+          <li><span><strong>Sem garantia de funcionamento:</strong> qualquer mudança no WhatsApp pode interromper a conexão de uma hora para outra.</span></li>
+          <li><span><strong>Instabilidade no dia a dia:</strong> a sessão pode desconectar e deixar sua operação sem atendimento sem aviso.</span></li>
+          <li><span><strong>Sem suporte oficial:</strong> se o número for restringido, não há canal oficial da Meta para recorrer.</span></li>
+        </ul>
+        <div class="api-alert"><p><strong>Deixando bem claro:</strong> ao optar pela API não oficial, sua empresa assume o risco de bloqueio e de perda do número. Para uma operação que depende do WhatsApp para vender e atender, recomendamos a API oficial da Meta.</p></div>
+      </article>
+    </div>
+
+    <div class="voip reveal">
+      <div>
+        <span class="voip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#2e2005" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
+        <h3>Ligações VoIP: quando falar resolve mais rápido que digitar</h3>
+        <p>Nem tudo se resolve por mensagem. Com as ligações VoIP do Druzzo Chat, sua equipe faz chamadas de voz pela internet como parte do atendimento — ideal para assuntos urgentes, negociações e situações em que o cliente precisa ouvir uma pessoa, não ler um texto.</p>
+      </div>
+      <ul class="voip-benefits">
+        <li><b>Resolução mais rápida</b><span>Assuntos complexos ou urgentes se resolvem em uma conversa, sem idas e vindas de mensagens.</span></li>
+        <li><b>Mobilidade para a equipe</b><span>A ligação acontece pela internet, do computador com headset — sem depender de aparelho fixo ou de um celular pessoal.</span></li>
+        <li><b>Contexto preservado</b><span>A chamada faz parte do mesmo atendimento: a equipe fala com o cliente já sabendo o histórico da conversa.</span></li>
+        <li><b>Custo sob controle</b><span>Voz sobre a internet que sua empresa já usa, em vez de depender só da telefonia tradicional.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMO FUNCIONA ================= -->
+<section id="como-funciona">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="tag">Como funciona</span>
+      <h2 style="font-size:clamp(30px,4.4vw,44px);margin:0 0 16px">Do primeiro contato à resolução, <span class="grad-text">sem fricção</span></h2>
+      <p style="color:var(--muted);font-size:17.5px;margin:0">A Druzzo desenvolve aplicações de tecnologia para comunicação empresarial. O Druzzo Chat é a nossa plataforma de atendimento: simples de implantar, feita para escalar com a sua operação.</p>
+      <div class="steps">
+        <div class="step"><span class="step-n">1</span><div><h3>Conecte seus canais</h3><p>WhatsApp comercial, Instagram, Facebook, Telegram, site, e-mail, SMS e API — tudo em uma única caixa de entrada.</p></div></div>
+        <div class="step"><span class="step-n">2</span><div><h3>Organize a equipe</h3><p>Defina caixas de entrada por área, respostas salvas e regras de atribuição automática por disponibilidade e carga.</p></div></div>
+        <div class="step"><span class="step-n">3</span><div><h3>Atenda com contexto</h3><p>Histórico completo do cliente, continuidade entre canais e integração com as ferramentas que você já usa.</p></div></div>
+      </div>
+    </div>
+    <!-- Cena animada: os 9 canais orbitando a caixa de entrada única do Druzzo Chat -->
+    <div class="orbit-scene reveal" id="orbitScene" role="img"
+      aria-label="Animação dos canais WhatsApp, Instagram, Facebook, Telegram, e-mail, site, SMS, X e API girando em órbita ao redor do Druzzo Chat, a caixa de entrada única da equipe.">
+      <div class="orbit-stage" aria-hidden="true">
+        <div class="orbit-disc"></div>
+
+        <div class="orbit-ring ring-outer">
+          <span class="orbit-chip" style="--a:18deg"><i style="background:#25d366"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1.5-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.3C10.5 16.3 7.7 13.5 7.2 8.5 7 7 8 5.8 9.5 5.5l1 2.5L9 9.5z" fill="#fff" stroke="none"/></svg><em class="orbit-badge">2</em></i></span>
+          <span class="orbit-chip" style="--a:90deg"><i style="background:#d62976"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff" stroke="none"/></svg></i></span>
+          <span class="orbit-chip" style="--a:162deg"><i style="background:#229ed9"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21.9 4.4 18.8 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-5.6L20 5.9c.4-.4-.1-.6-.7-.2L6.6 13.7 1.2 12c-1.2-.4-1.2-1.2.2-1.7l21-8.1c1-.4 1.8.2 1.5 2.2z" transform="scale(.92) translate(1,1)"/></svg><em class="orbit-badge">1</em></i></span>
+          <span class="orbit-chip" style="--a:234deg"><i style="background:#f5a623"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></i></span>
+          <span class="orbit-chip" style="--a:306deg"><i style="background:#1877f2"><svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8h3V4.5h-3c-2.2 0-4 1.8-4 4V11H7v3.5h3V21h3.5v-6.5h3l.5-3.5h-3.5V8.7c0-.4.3-.7.5-.7z"/></svg></i></span>
+        </div>
+
+        <div class="orbit-ring ring-inner">
+          <span class="orbit-chip" style="--a:44deg"><i style="background:#f4f6f4"><svg viewBox="0 0 24 24" fill="none" stroke="#0c6248" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><em class="orbit-badge">3</em></i></span>
+          <span class="orbit-chip" style="--a:134deg"><i style="background:#3e7cb1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="3"/></svg></i></span>
+          <span class="orbit-chip" style="--a:224deg"><i style="background:#1a2420"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 4l6.2 8.3L4.4 20h2.5l4.6-6 3.6 6H20l-6.5-8.7L19.2 4h-2.5l-4.2 5.5L9.2 4H4z"/></svg></i></span>
+          <span class="orbit-chip" style="--a:314deg"><i style="background:#084c38"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></i></span>
+        </div>
+
+        <div class="orbit-comet comet-outer"><i></i></div>
+        <div class="orbit-comet comet-inner"><i></i></div>
+
+        <div class="orbit-hub">
+          <span class="hub-pulse"></span><span class="hub-pulse p2"></span>
+          <div class="hub-card">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0c6248"/><path fill="#fff" fill-rule="evenodd" d="M12 9h8a11 11 0 0 1 0 22h-8zM17 14.5h2.8a5.5 5.5 0 0 1 0 11H17z"/><circle cx="32.5" cy="32.5" r="4.6" fill="#e9a13b" stroke="#fff" stroke-width="2.4"/></svg>
+            <b>Druzzo Chat</b>
+            <span>caixa de entrada única</span>
+          </div>
+        </div>
+
+        <div class="orbit-bubble bubble-1">
+          <small><i style="background:#25d366"></i>WhatsApp · agora</small>
+          <p>Olá! Preciso de ajuda com meu pedido.</p>
+        </div>
+        <div class="orbit-bubble bubble-2">
+          <small><i style="background:#d62976"></i>Instagram · agora</small>
+          <p>Vocês entregam ainda hoje? <span class="typing"><i></i><i></i><i></i></span></p>
+        </div>
+        <div class="orbit-bubble bubble-3">
+          <small><i style="background:#229ed9"></i>Telegram · agora</small>
+          <p>Recebi, muito obrigado!</p>
+        </div>
+
+        <div class="orbit-bar">
+          <span class="live-dot"></span> 9 canais conectados
+          <b>1 painel para a equipe</b>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESENVOLVEDORES ================= -->
+<section class="dev" id="desenvolvedores">
+  <div class="wrap split">
+    <div class="code reveal" aria-label="Exemplo de código de integração">
+      <div class="code-top"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>&nbsp;integracao-druzzo.js</div>
+<pre><span class="c">// Widget do site com identificação do usuário</span>
+<span class="k">window</span>.druzzoSettings = {
+  websiteToken: <span class="s">"SEU_TOKEN"</span>,
+  locale: <span class="s">"pt_BR"</span>
+};
+
+<span class="c">// Suporte contextual: saiba quem está falando</span>
+druzzo.<span class="k">setUser</span>(<span class="s">"cliente-123"</span>, {
+  name: <span class="s">"Mariana Costa"</span>,
+  email: <span class="s">"mariana@empresa.com.br"</span>,
+  plano: <span class="s">"pro"</span>
+});
+
+<span class="c">// Webhook: receba eventos em tempo real</span>
+<span class="c">// POST /webhooks/druzzo</span>
+{ <span class="s">"event"</span>: <span class="s">"conversation_created"</span>,
+  <span class="s">"channel"</span>: <span class="s">"whatsapp"</span> }</pre>
+    </div>
+    <div class="reveal">
+      <span class="tag">Para desenvolvedores</span>
+      <h2 style="font-size:clamp(30px,4.4vw,44px);margin:0 0 16px">Aberto para integrar com o seu ecossistema</h2>
+      <p style="color:var(--muted);font-size:17.5px;margin:0">SDK para o widget do site, canal API para sistemas próprios e webhooks para automatizar fluxos entre o Druzzo Chat e as suas ferramentas.</p>
+      <ul class="dev-list">
+        <li>SDK JavaScript para identificar usuários e personalizar o suporte</li>
+        <li>Canal API para criar canais de comunicação personalizados</li>
+        <li>Webhooks de eventos: novas conversas, mensagens e resoluções</li>
+        <li>Integração nativa com Slack para atender sem abrir o painel</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- ================= PRIVACIDADE / LGPD ================= -->
+<section id="privacidade">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="tag">Privacidade e LGPD</span>
+      <h2>Dados dos seus clientes tratados<br>com responsabilidade</h2>
+      <p>A Druzzo foi desenhada em alinhamento com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Transparência sobre o que coletamos, por quê e por quanto tempo.</p>
+    </div>
+    <div class="lgpd-grid">
+      <article class="lgpd-card reveal"><span class="ico">🛡️</span><h3>Finalidade e minimização</h3><p>Coletamos apenas os dados necessários para prestar o serviço de comunicação e atendimento, com finalidade específica e informada.</p></article>
+      <article class="lgpd-card reveal"><span class="ico">✋</span><h3>Consentimento e controle</h3><p>Cookies não essenciais só são ativados com o seu consentimento, que pode ser revogado a qualquer momento nas preferências de cookies.</p></article>
+      <article class="lgpd-card reveal"><span class="ico">🔐</span><h3>Segurança da informação</h3><p>Medidas técnicas e administrativas para proteger os dados contra acessos não autorizados, perda ou alteração indevida.</p></article>
+      <article class="lgpd-card reveal"><span class="ico">👤</span><h3>Direitos do titular</h3><p>Canal direto com nosso Encarregado de Proteção de Dados (DPO) para exercer os direitos previstos no art. 18 da LGPD.</p></article>
+    </div>
+    <div class="rights reveal">
+      <h3>Seus direitos como titular de dados</h3>
+      <p>Nos termos do art. 18 da LGPD, você pode solicitar a qualquer momento:</p>
+      <ul>
+        <li>Confirmação da existência de tratamento</li>
+        <li>Acesso aos seus dados pessoais</li>
+        <li>Correção de dados incompletos ou desatualizados</li>
+        <li>Anonimização, bloqueio ou eliminação de dados desnecessários</li>
+        <li>Portabilidade dos dados a outro fornecedor</li>
+        <li>Eliminação dos dados tratados com consentimento</li>
+        <li>Informação sobre compartilhamento de dados</li>
+        <li>Informação sobre a possibilidade de não consentir</li>
+        <li>Revogação do consentimento</li>
+      </ul>
+      <p style="margin:22px 0 0"><button class="btn btn-outline" type="button" data-open-privacy>Ler a Política de Privacidade completa</button>
+      <button class="btn btn-outline" type="button" data-open-cookies>Preferências de cookies</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="tag">Perguntas frequentes</span>
+      <h2>Dúvidas comuns</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>O que é o Druzzo Chat?</summary><p>É a plataforma omnichannel da Druzzo que centraliza o atendimento ao cliente: WhatsApp, Instagram, Facebook, Telegram, Twitter/X, chat do site, e-mail, SMS e canais via API em um único painel para toda a equipe.</p></details>
+      <details><summary>Preciso trocar meu número de WhatsApp?</summary><p>Não. Você conecta sua conta comercial do WhatsApp existente e passa a gerenciar as conversas pelo painel, com vários atendentes trabalhando no mesmo número.</p></details>
+      <details><summary>Como funciona a atribuição automática?</summary><p>Cada nova conversa é atribuída de forma inteligente aos agentes com acesso àquela caixa de entrada, levando em conta disponibilidade e carga atual de atendimento.</p></details>
+      <details><summary>O Druzzo Chat se integra com outras ferramentas?</summary><p>Sim. Além da integração nativa com o Slack, você conta com API, webhooks e canal API personalizado para conectar CRM, ERP e sistemas próprios.</p></details>
+      <details><summary>Como a Druzzo trata os dados pessoais (LGPD)?</summary><p>Tratamos dados pessoais apenas para as finalidades informadas, com base legal adequada, medidas de segurança e respeito aos direitos dos titulares. Os detalhes estão na nossa Política de Privacidade, e você pode gerenciar cookies não essenciais nas preferências de cookies.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTATO ================= -->
+<section class="contact" id="contato">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <span class="tag" style="background:rgba(233,161,59,.14);border-color:rgba(233,161,59,.45);color:#f0c98a">Fale com a Druzzo</span>
+      <h2 style="font-size:clamp(30px,4.4vw,46px);margin:0 0 16px">Pronto para atender em <span class="grad-text">todos os canais</span>?</h2>
+      <p>Conte para a gente como é o atendimento da sua empresa hoje. Nossa equipe retorna com uma demonstração do Druzzo Chat aplicada à sua realidade.</p>
+      <ul>
+        <li><span class="ico">🌐</span><span>druzzo.com.br<small>Empresa de tecnologia e aplicações de comunicação</small></span></li>
+        <li><span class="ico">💬</span><span>Druzzo Chat<small>Atendimento omnichannel em um único painel</small></span></li>
+        <li><span class="ico">🛡️</span><span>Privacidade e LGPD<small>Encarregado de dados: privacidade@druzzo.com.br</small></span></li>
+      </ul>
+    </div>
+    <form class="demo reveal" id="demoForm" novalidate>
+      <h3>Solicitar demonstração</h3>
+      <p>Preencha os dados abaixo. Ao enviar, seu aplicativo de e-mail abrirá com a mensagem pronta para a equipe Druzzo.</p>
+      <div class="field-row">
+        <div class="field"><label for="f-nome">Nome *</label><input id="f-nome" name="nome" required autocomplete="name" placeholder="Seu nome"></div>
+        <div class="field"><label for="f-empresa">Empresa *</label><input id="f-empresa" name="empresa" required autocomplete="organization" placeholder="Nome da empresa"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="f-email">E-mail corporativo *</label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="voce@empresa.com.br"></div>
+        <div class="field"><label for="f-canal">Canal principal</label>
+          <select id="f-canal" name="canal">
+            <option>WhatsApp</option><option>Instagram</option><option>Facebook</option><option>Telegram</option>
+            <option>Chat do site</option><option>E-mail</option><option>SMS</option><option>Vários canais</option>
+          </select></div>
+      </div>
+      <div class="field"><label for="f-msg">Como podemos ajudar?</label><textarea id="f-msg" name="mensagem" placeholder="Ex.: hoje atendemos pelo WhatsApp com 5 pessoas e queremos centralizar tudo…"></textarea></div>
+      <label class="consent">
+        <input type="checkbox" id="f-consent" required>
+        <span>Autorizo a Druzzo a tratar meus dados pessoais para responder a esta solicitação, conforme a <a href="#" data-open-privacy>Política de Privacidade</a> e a LGPD. Posso revogar este consentimento a qualquer momento. *</span>
+      </label>
+      <button class="btn btn-primary" type="submit">Enviar solicitação →</button>
+      <div class="form-ok" id="formOk" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#inicio" aria-label="Druzzo">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0c6248"/><path fill="#fff" fill-rule="evenodd" d="M12 9h8a11 11 0 0 1 0 22h-8zM17 14.5h2.8a5.5 5.5 0 0 1 0 11H17z"/><circle cx="32.5" cy="32.5" r="4.6" fill="#e9a13b" stroke="#0b2b21" stroke-width="2.4"/></svg>
+          <span><span class="logo-name">druzzo<span class="dot">.</span></span><span class="logo-sub">DRUZZO.COM.BR</span></span>
+        </a>
+        <p>Empresa de tecnologia voltada para aplicações de comunicação. O Druzzo Chat reúne todos os canais de atendimento da sua empresa em um único painel.</p>
+      </div>
+      <div><h4>Produto</h4><ul>
+        <li><a href="#canais">Canais integrados</a></li>
+        <li><a href="#recursos">Recursos</a></li>
+        <li><a href="#whatsapp-voip">WhatsApp e VoIP</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#desenvolvedores">API e webhooks</a></li>
+      </ul></div>
+      <div><h4>Empresa</h4><ul>
+        <li><a href="#contato">Fale conosco</a></li>
+        <li><a href="#contato">Solicitar demonstração</a></li>
+        <li><a href="#privacidade">Privacidade e LGPD</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><button type="button" data-open-privacy>Política de Privacidade</button></li>
+        <li><button type="button" data-open-terms>Termos de Uso</button></li>
+        <li><button type="button" data-open-cookies>Preferências de cookies</button></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Druzzo — druzzo.com.br. Todos os direitos reservados.</span>
+      <span>Tratamento de dados em alinhamento com a LGPD (Lei nº 13.709/2018).</span>
+    </div>
+  </div>
+</footer>
+<!-- ================= COOKIES ================= -->
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Aviso de cookies" aria-live="polite">
+  <h3>🍪 Nós usamos cookies</h3>
+  <p>Usamos cookies essenciais para o site funcionar e, <strong>com o seu consentimento</strong>, cookies opcionais de funcionalidade, análise e marketing. Você pode aceitar todos, rejeitar os não essenciais ou personalizar sua escolha. Saiba mais na <a href="#" data-open-privacy>Política de Privacidade</a>.</p>
+  <div class="cookie-actions">
+    <button class="btn btn-primary" type="button" id="cookieAccept">Aceitar todos</button>
+    <button class="btn btn-outline" type="button" id="cookieReject">Rejeitar não essenciais</button>
+    <button class="btn btn-outline" type="button" data-open-cookies>Personalizar</button>
+  </div>
+</div>
+
+<!-- Preferências de cookies -->
+<div class="modal-back" id="cookieModal" role="dialog" aria-modal="true" aria-labelledby="cookieModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div><h3 id="cookieModalTitle">Preferências de cookies</h3><p>Escolha quais categorias você autoriza. Você pode alterar depois, a qualquer momento.</p></div>
+      <button class="modal-close" type="button" data-close aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="pref">
+        <div><h4>Estritamente necessários</h4><p>Essenciais para segurança, navegação e funcionamento básico do site. Não podem ser desativados.</p></div>
+        <label class="switch"><input type="checkbox" checked disabled aria-label="Cookies necessários sempre ativos"><i></i></label>
+      </div>
+      <div class="pref">
+        <div><h4>Funcionalidade</h4><p>Lembram preferências como idioma e configurações de exibição para melhorar sua experiência.</p></div>
+        <label class="switch"><input type="checkbox" id="prefFunc" aria-label="Cookies de funcionalidade"><i></i></label>
+      </div>
+      <div class="pref">
+        <div><h4>Análise e desempenho</h4><p>Ajudam a entender como os visitantes usam o site, de forma agregada, para melhorarmos o conteúdo.</p></div>
+        <label class="switch"><input type="checkbox" id="prefAnalytics" aria-label="Cookies de análise"><i></i></label>
+      </div>
+      <div class="pref">
+        <div><h4>Marketing e publicidade</h4><p>Usados para exibir anúncios mais relevantes e medir campanhas em outros sites e redes sociais.</p></div>
+        <label class="switch"><input type="checkbox" id="prefMarketing" aria-label="Cookies de marketing"><i></i></label>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" type="button" id="cookieSaveReject">Rejeitar não essenciais</button>
+      <button class="btn btn-primary" type="button" id="cookieSave">Salvar minhas preferências</button>
+    </div>
+  </div>
+</div>
+
+<!-- Política de Privacidade -->
+<div class="modal-back" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="modal wide">
+    <div class="modal-head">
+      <div><h3 id="privacyTitle">Política de Privacidade</h3><p>Druzzo — druzzo.com.br · Última atualização: 10 de dezembro de 2026</p></div>
+      <button class="modal-close" type="button" data-close aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-body legal">
+      <h4>1. Quem somos e nosso compromisso</h4>
+      <p>A <strong>Druzzo</strong> (druzzo.com.br) é uma empresa de tecnologia voltada para aplicações de comunicação, entre elas o Druzzo Chat, plataforma de atendimento omnichannel. Esta Política explica como tratamos dados pessoais em conformidade com a Lei Geral de Proteção de Dados Pessoais — LGPD (Lei nº 13.709/2018) e com o Marco Civil da Internet (Lei nº 12.965/2014).</p>
+      <h4>2. Quais dados coletamos</h4>
+      <ul>
+        <li><strong>Dados de contato e cadastro:</strong> nome, e-mail, empresa e telefone informados em formulários ou na contratação.</li>
+        <li><strong>Dados de atendimento:</strong> conteúdo das conversas e metadados (canal, data, hora, agente responsável) processados no Druzzo Chat por instrução dos nossos clientes.</li>
+        <li><strong>Dados de navegação:</strong> endereço IP, tipo de dispositivo e navegador, páginas acessadas e cookies, conforme suas preferências.</li>
+      </ul>
+      <h4>3. Finalidades e bases legais</h4>
+      <table>
+        <tr><th>Finalidade</th><th>Base legal (LGPD)</th></tr>
+        <tr><td>Responder solicitações e demonstrações</td><td>Consentimento e procedimentos preliminares de contrato (art. 7º, I e V)</td></tr>
+        <tr><td>Prestar o serviço Druzzo Chat</td><td>Execução de contrato (art. 7º, V)</td></tr>
+        <tr><td>Segurança, prevenção a fraudes e registros de acesso</td><td>Legítimo interesse e obrigação legal (art. 7º, II e IX)</td></tr>
+        <tr><td>Cookies de análise e marketing</td><td>Consentimento (art. 7º, I)</td></tr>
+        <tr><td>Comunicações sobre produtos e novidades</td><td>Consentimento ou legítimo interesse, com opção de descadastro</td></tr>
+      </table>
+      <p>Quando atuamos processando conversas dos clientes dos nossos clientes, a Druzzo atua como <strong>operadora</strong> e o cliente contratante como <strong>controlador</strong> dos dados, cabendo a ele definir as finalidades do atendimento.</p>
+      <h4>4. Cookies</h4>
+      <p>Utilizamos cookies estritamente necessários (sempre ativos) e, somente com o seu consentimento, cookies de funcionalidade, análise e marketing. Você pode aceitar, rejeitar ou personalizar as categorias no banner de cookies e alterar sua escolha a qualquer momento em “Preferências de cookies”, no rodapé do site. A revogação não afeta a licitude do tratamento realizado anteriormente.</p>
+      <h4>5. Compartilhamento de dados</h4>
+      <p>Compartilhamos dados apenas com: (a) provedores dos canais integrados (por exemplo, Meta/WhatsApp, Instagram, Facebook, Telegram e Twilio), na medida necessária ao funcionamento do serviço; (b) fornecedores de infraestrutura e suporte, sob contrato e dever de confidencialidade; e (c) autoridades públicas, quando exigido por lei ou ordem judicial. Não vendemos dados pessoais.</p>
+      <h4>6. Transferência internacional</h4>
+      <p>Alguns provedores podem processar dados fora do Brasil. Nesses casos, adotamos as salvaguardas previstas no art. 33 da LGPD, como cláusulas contratuais e garantias de proteção equivalentes.</p>
+      <h4>7. Retenção e eliminação</h4>
+      <p>Mantemos os dados somente pelo tempo necessário às finalidades informadas e aos prazos legais aplicáveis. Encerrado o prazo ou revogado o consentimento (quando ele for a base legal), os dados são eliminados ou anonimizados, ressalvadas as hipóteses de guarda previstas no art. 16 da LGPD.</p>
+      <h4>8. Segurança</h4>
+      <p>Adotamos medidas técnicas e administrativas proporcionais ao risco, incluindo controle de acesso, registro de atividades, criptografia em trânsito e revisão periódica de permissões, para proteger os dados contra acessos não autorizados e situações acidentais ou ilícitas.</p>
+      <h4>9. Seus direitos (art. 18 da LGPD)</h4>
+      <p>Você pode solicitar: confirmação e acesso aos dados; correção; anonimização, bloqueio ou eliminação de dados desnecessários; portabilidade; eliminação de dados tratados com consentimento; informações sobre compartilhamento; e revogação do consentimento. Também pode peticionar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+      <h4>10. Encarregado de Proteção de Dados (DPO)</h4>
+      <p>Para exercer seus direitos ou tirar dúvidas sobre privacidade, contate nosso Encarregado pelo e-mail <strong>privacidade@druzzo.com.br</strong>. Responderemos nos prazos previstos na LGPD e na regulamentação da ANPD.</p>
+      <h4>11. Crianças e adolescentes</h4>
+      <p>Nossos serviços são voltados a empresas e não se destinam a menores de 18 anos. Dados de crianças e adolescentes, quando eventualmente tratados por nossos clientes no atendimento, devem observar o art. 14 da LGPD e o melhor interesse do menor.</p>
+      <h4>12. Alterações desta Política</h4>
+      <p>Esta Política pode ser atualizada para refletir mudanças legais ou do serviço. A versão vigente estará sempre disponível neste site, com a data da última atualização indicada no topo.</p>
+    </div>
+    <div class="modal-foot"><button class="btn btn-primary" type="button" data-close>Entendi</button></div>
+  </div>
+</div>
+
+<!-- Termos de Uso -->
+<div class="modal-back" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+  <div class="modal wide">
+    <div class="modal-head">
+      <div><h3 id="termsTitle">Termos de Uso</h3><p>Druzzo — druzzo.com.br · Última atualização: 10 de dezembro de 2026</p></div>
+      <button class="modal-close" type="button" data-close aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-body legal">
+      <h4>1. Objeto</h4>
+      <p>Estes Termos regulam o acesso ao site druzzo.com.br e a apresentação dos serviços da Druzzo, incluindo o Druzzo Chat, plataforma de atendimento omnichannel. A contratação do serviço é formalizada em instrumento próprio.</p>
+      <h4>2. Uso adequado</h4>
+      <p>Você se compromete a utilizar o site e os serviços de forma lícita, sem violar direitos de terceiros, a legislação brasileira — incluindo a LGPD e as políticas dos canais integrados (WhatsApp, Instagram, Facebook, Telegram, entre outros) — ou a segurança da plataforma.</p>
+      <h4>3. Responsabilidades do cliente</h4>
+      <p>O cliente é responsável pelo conteúdo das conversas, pela obtenção das bases legais para tratar dados de seus próprios clientes e pelo uso dos canais conforme os termos de cada provedor.</p>
+      <h4>4. Propriedade intelectual</h4>
+      <p>A marca Druzzo, o logotipo, o site e a plataforma são protegidos por direitos de propriedade intelectual e não podem ser reproduzidos sem autorização.</p>
+      <h4>5. Privacidade</h4>
+      <p>O tratamento de dados pessoais segue a nossa Política de Privacidade, disponível neste site, em alinhamento com a LGPD.</p>
+      <h4>6. Disposições gerais</h4>
+      <p>Estes Termos podem ser atualizados a qualquer tempo, com a versão vigente publicada neste site. Fica eleito o foro do domicílio do consumidor, quando aplicável o Código de Defesa do Consumidor.</p>
+    </div>
+    <div class="modal-foot"><button class="btn btn-primary" type="button" data-close>Entendi</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* Menu mobile */
+var menuBtn=$("#menuBtn"),navLinks=$("#navLinks");
+menuBtn.addEventListener("click",function(){
+  var open=navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded",open?"true":"false");
+});
+$$("a",navLinks).forEach(function(a){a.addEventListener("click",function(){navLinks.classList.remove("open")})});
+
+/* ---------- Painel demonstrativo ---------- */
+var convs=[
+ {name:"Mariana Costa",chan:"WhatsApp",color:"#25d366",time:"09:41",unread:2,assign:"Atribuído a você",
+  msgs:[["in","Olá! Vi o produto no site e queria saber o prazo de entrega para São Paulo."],
+        ["out","Olá, Mariana! Para a capital, o prazo é de 2 a 3 dias úteis."],
+        ["in","Perfeito! E consigo acompanhar o pedido por aqui mesmo?"]]},
+ {name:"Loja Vitrine",chan:"Instagram",color:"#e1306c",time:"09:32",unread:1,assign:"Equipe Vendas",
+  msgs:[["in","Oi! Vocês fazem parceria com lojas para revenda?"],
+        ["out","Olá! Fazemos sim. Posso te passar as condições comerciais?"]]},
+ {name:"Carlos Eduardo",chan:"Telegram",color:"#229ed9",time:"09:18",unread:0,assign:"Atribuído a você",
+  msgs:[["in","Bom dia, meu boleto venceu ontem. Conseguem gerar um novo?"],
+        ["out","Bom dia, Carlos! Já gerei a segunda via e enviei para o seu e-mail."],
+        ["in","Recebi, obrigado pela agilidade!"]]},
+ {name:"Ana Beatriz",chan:"Site",color:"#c07f14",time:"08:57",unread:3,assign:"Equipe Suporte",
+  msgs:[["in","Estou na página de planos e fiquei com dúvida sobre o suporte multilíngue."],
+        ["out","Oi, Ana! O Druzzo Chat suporta mais de 10 idiomas na interface e no atendimento."]]},
+ {name:"Financeiro XYZ",chan:"E-mail",color:"#f5a623",time:"08:40",unread:0,assign:"Equipe Financeiro",
+  msgs:[["in","Segue em anexo o comprovante do pagamento referente a novembro."],
+        ["out","Recebido! Já baixamos aqui e está tudo certo. Obrigado."]]}
+];
+var convList=$("#convList"),chatMsgs=$("#chatMsgs"),current=0;
+function initials(n){return n.split(" ").map(function(p){return p[0]}).slice(0,2).join("").toUpperCase()}
+function renderList(){
+  convList.innerHTML=convs.map(function(c,i){
+    return '<button type="button" class="conv'+(i===current?" active":"")+'" data-i="'+i+'" role="tab" aria-selected="'+(i===current)+'">'
+      +'<span class="avatar" style="background:'+c.color+'">'+initials(c.name)+'<span class="chan" style="background:'+c.color+'"></span></span>'
+      +'<span class="conv-meta"><b>'+c.name+'</b><span>'+c.chan+' · '+c.msgs[c.msgs.length-1][1]+'</span></span>'
+      +(c.unread?'<span class="unread">'+c.unread+'</span>':'<time>'+c.time+'</time>')
+      +'</button>';
+  }).join("");
+  $$(".conv",convList).forEach(function(b){b.addEventListener("click",function(){select(+b.dataset.i)})});
+}
+function renderChat(){
+  var c=convs[current];
+  $("#chatAvatar").style.background=c.color;
+  $("#chatAvatar").textContent=initials(c.name);
+  $("#chatName").textContent=c.name;
+  $("#chatChan").textContent="via "+c.chan;
+  $("#chatAssign").textContent=c.assign;
+  chatMsgs.innerHTML=c.msgs.map(function(m){
+    return '<div class="msg '+m[0]+'">'+m[1].replace(/</g,"&lt;")+'<small>'+(m[0]==="out"?"Você · ":"")+c.time+'</small></div>';
+  }).join("");
+  chatMsgs.scrollTop=chatMsgs.scrollHeight;
+}
+function select(i){current=i;convs[i].unread=0;renderList();renderChat()}
+renderList();renderChat();
+
+function sendMsg(text){
+  if(!text.trim())return;
+  convs[current].msgs.push(["out",text.trim()]);
+  renderList();renderChat();
+  setTimeout(function(){
+    convs[current].msgs.push(["in","Entendido, muito obrigado! 🙌"]);
+    renderList();renderChat();
+  },1400);
+}
+$$("[data-quick]").forEach(function(b){b.addEventListener("click",function(){sendMsg(b.dataset.quick)})});
+$("#chatForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var input=$("#chatText");sendMsg(input.value);input.value="";
+});
+
+/* ---------- Cena em órbita: inclinação suave seguindo o ponteiro ---------- */
+var orbitScene=$("#orbitScene");
+if(orbitScene&&window.matchMedia("(hover:hover) and (pointer:fine)").matches
+   &&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  orbitScene.addEventListener("pointermove",function(e){
+    var r=orbitScene.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    orbitScene.style.setProperty("--ry",(x*7).toFixed(2)+"deg");
+    orbitScene.style.setProperty("--rx",(-y*7).toFixed(2)+"deg");
+  });
+  orbitScene.addEventListener("pointerleave",function(){
+    orbitScene.style.setProperty("--rx","0deg");
+    orbitScene.style.setProperty("--ry","0deg");
+  });
+}
+
+/* ---------- Reveal on scroll ---------- */
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}
+  })},{threshold:.12});
+  $$(".reveal").forEach(function(el){io.observe(el)});
+}else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
+
+/* ---------- Toast ---------- */
+var toast=$("#toast"),toastTimer;
+function showToast(msg){
+  toast.textContent=msg;toast.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove("show")},3600);
+}
+
+/* ---------- Modais ---------- */
+function openModal(id){$(id).classList.add("open");document.body.style.overflow="hidden"}
+function closeModals(){
+  $$(".modal-back").forEach(function(m){m.classList.remove("open")});
+  document.body.style.overflow="";
+}
+$$("[data-close]").forEach(function(b){b.addEventListener("click",closeModals)});
+$$(".modal-back").forEach(function(m){m.addEventListener("click",function(e){if(e.target===m)closeModals()})});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModals()});
+$$("[data-open-privacy]").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();closeModals();openModal("#privacyModal")})});
+$$("[data-open-terms]").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();closeModals();openModal("#termsModal")})});
+$$("[data-open-cookies]").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();closeModals();openModal("#cookieModal")})});
+
+/* ---------- Cookies (consentimento LGPD, válido nesta sessão) ---------- */
+var banner=$("#cookieBanner");
+var prefs={funcionalidade:false,analise:false,marketing:false};
+setTimeout(function(){banner.classList.add("show")},900);
+function applyPrefs(msg){
+  $("#prefFunc").checked=prefs.funcionalidade;
+  $("#prefAnalytics").checked=prefs.analise;
+  $("#prefMarketing").checked=prefs.marketing;
+  banner.classList.remove("show");closeModals();showToast(msg);
+}
+$("#cookieAccept").addEventListener("click",function(){
+  prefs={funcionalidade:true,analise:true,marketing:true};
+  applyPrefs("Preferências salvas: todos os cookies aceitos.");
+});
+$("#cookieReject").addEventListener("click",function(){
+  prefs={funcionalidade:false,analise:false,marketing:false};
+  applyPrefs("Preferências salvas: apenas cookies necessários.");
+});
+$("#cookieSaveReject").addEventListener("click",function(){
+  prefs={funcionalidade:false,analise:false,marketing:false};
+  applyPrefs("Preferências salvas: apenas cookies necessários.");
+});
+$("#cookieSave").addEventListener("click",function(){
+  prefs={funcionalidade:$("#prefFunc").checked,analise:$("#prefAnalytics").checked,marketing:$("#prefMarketing").checked};
+  applyPrefs("Suas preferências de cookies foram salvas.");
+});
+
+/* ---------- Formulário de demonstração ---------- */
+$("#demoForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var nome=$("#f-nome").value.trim(),empresa=$("#f-empresa").value.trim(),
+      email=$("#f-email").value.trim(),canal=$("#f-canal").value,
+      msg=$("#f-msg").value.trim(),ok=$("#formOk");
+  if(!nome||!empresa||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    ok.textContent="Preencha nome, empresa e um e-mail válido para continuar.";
+    ok.classList.add("show");return;
+  }
+  if(!$("#f-consent").checked){
+    ok.textContent="Para enviar, é preciso autorizar o tratamento dos dados (LGPD) na caixa de consentimento acima.";
+    ok.classList.add("show");return;
+  }
+  var body="Nome: "+nome+"\nEmpresa: "+empresa+"\nE-mail: "+email+"\nCanal principal: "+canal+"\n\nMensagem:\n"+(msg||"Quero uma demonstração do Druzzo Chat.")
+    +"\n\nConsentimento LGPD: autorizado pelo titular no site druzzo.com.br.";
+  ok.textContent="Tudo certo, "+nome.split(" ")[0]+"! Abrimos seu aplicativo de e-mail com a solicitação pronta — é só enviar. Obrigado pelo contato.";
+  ok.classList.add("show");
+  window.location.href="mailto:contato@druzzo.com.br?subject="+encodeURIComponent("Demonstração Druzzo Chat — "+empresa)+"&body="+encodeURIComponent(body);
+});
+})();
+</script>
+</body>
+</html>
