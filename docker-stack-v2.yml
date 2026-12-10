@@ -24,10 +24,10 @@
 #                      ou deixe o pacote público nas configurações dele.
 #                      O Swarm não faz build, então a imagem precisa
 #                      existir no GHCR ANTES do deploy.
-#   2. Rede Traefik ..: a rede externa abaixo se chama "traefik". Se a rede
-#                      do seu Traefik tiver outro nome (ex.: "proxy"),
-#                      troque nas 3 ocorrências (networks e
-#                      traefik.docker.network).
+#   2. Rede Traefik ..: a rede externa é "network_public" (confirmada).
+#                      Se um dia ela mudar, troque nas 3 ocorrências
+#                      (networks do serviço, networks no fim do arquivo
+#                      e traefik.docker.network).
 #   3. Certificado ...: o certresolver abaixo é "letsencrypt". Se o seu
 #                      Traefik usa outro nome (ex.: "le" ou "myresolver"),
 #                      troque em traefik.http.routers.druzzo.tls.certresolver.
@@ -43,7 +43,7 @@ services:
   druzzo-site:
     image: ghcr.io/devhmedeiros/site-druzzo:latest
     networks:
-      - traefik
+      - network_public
     deploy:
       replicas: 1
       update_config:
@@ -57,7 +57,7 @@ services:
         max_attempts: 3
       labels:
         - "traefik.enable=true"
-        - "traefik.docker.network=traefik"
+        - "traefik.docker.network=network_public"
         - "traefik.http.routers.druzzo.rule=Host(`druzzo.com.br`) || Host(`www.druzzo.com.br`)"
         - "traefik.http.routers.druzzo.entrypoints=websecure"
         - "traefik.http.routers.druzzo.tls.certresolver=letsencrypt"
@@ -75,5 +75,5 @@ services:
       start_period: 10s
 
 networks:
-  traefik:
+  network_public:
     external: true

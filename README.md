@@ -14,7 +14,7 @@ Site estático do druzzo.com.br, empacotado para subir como stack no Swarm.
 ## Pré-requisitos
 
 - VPS na Hostinger com Docker Swarm ativo e Portainer.
-- Traefik já configurado, na rede Docker externa (o padrão aqui é `traefik`) e com um certresolver Let's Encrypt (o padrão aqui é `letsencrypt`). Se os nomes forem outros, ajuste no `docker-stack-v2.yml` (está marcado no topo do arquivo).
+- Traefik já configurado, na rede Docker externa `network_public`, e com um certresolver Let's Encrypt (o padrão aqui é `letsencrypt`). Se os nomes forem outros, ajuste no `docker-stack-v2.yml` (está marcado no topo do arquivo).
 - DNS: registros `A` de `druzzo.com.br` e `www.druzzo.com.br` apontando para o IP público do VPS. Sem isso o Let's Encrypt não emite o certificado e o domínio continua com erro de certificado.
 - A imagem `ghcr.io/devhmedeiros/site-druzzo:latest`, publicada automaticamente pelo GitHub Actions a cada push na `main` (ver Passo 1). O Swarm não faz build: a imagem precisa existir no registry antes do deploy.
 
