@@ -8,7 +8,7 @@ Site estático do druzzo.com.br, empacotado para subir como stack no Swarm.
 - `Dockerfile` — imagem Nginx servindo o `index.html`.
 - `nginx.conf` — configuração do Nginx (gzip, cabeçalhos de segurança, sem cache do HTML).
 - `docker-stack.yml` — a stack completa (v1, sem redirect HTTP → HTTPS).
-- `docker-stack-v2.yml` — a stack a usar: igual à v1, com redirect HTTP → HTTPS.
+- `docker-stack-v2.yml` — a stack a usar: igual à v1, com redirect HTTP → HTTPS. Versão final, verificada em 2026-12-11 contra o Traefik em execução (rede `network_public`, certresolver `letsencryptresolver`, TLS explícito).
 - `.github/workflows/docker-publish.yml` — build e push automáticos da imagem para o GHCR a cada push na `main`.
 
 ## Pré-requisitos
@@ -16,11 +16,11 @@ Site estático do druzzo.com.br, empacotado para subir como stack no Swarm.
 - VPS na Hostinger com Docker Swarm ativo e Portainer.
 - Traefik já configurado, na rede Docker externa `network_public`, e com um certresolver Let's Encrypt (o nome é `letsencryptresolver`). Se os nomes forem outros, ajuste no `docker-stack-v2.yml` (está marcado no topo do arquivo).
 - DNS: registros `A` de `druzzo.com.br` e `www.druzzo.com.br` apontando para o IP público do VPS. Sem isso o Let's Encrypt não emite o certificado e o domínio continua com erro de certificado.
-- A imagem `ghcr.io/devhmedeiros/site-druzzo:latest`, publicada automaticamente pelo GitHub Actions a cada push na `main` (ver Passo 1). O Swarm não faz build: a imagem precisa existir no registry antes do deploy.
+- A imagem `ghcr.io/devhmedeiros/site-druzzo:latest` já está publicada no GHCR. O build automático pelo GitHub Actions a cada push na `main` passa a funcionar após subir o workflow pela web (ver Passo 1). O Swarm não faz build: a imagem precisa existir no registry antes do deploy.
 
 ## Passo 1 — build e push da imagem (automático)
 
-A cada push na branch `main`, o GitHub Actions builda a imagem e publica em `ghcr.io/devhmedeiros/site-druzzo:latest` (acompanhe na aba **Actions** do repositório). Não precisa buildar na mão.
+Depois de subir o workflow pela web (nota abaixo), a cada push na branch `main` o GitHub Actions builda a imagem e publica em `ghcr.io/devhmedeiros/site-druzzo:latest` (acompanhe na aba **Actions** do repositório). Não precisa buildar na mão.
 
 > O arquivo do workflow (`.github/workflows/docker-publish.yml`) precisa ser subido pela interface web do GitHub (Add file → Upload files), porque a integração do GitHub não tem permissão para criar arquivos de workflow pela API. Depois disso, o build automático passa a funcionar.
 

@@ -1,41 +1,33 @@
 # ============================================================================
-# Druzzo — stack Docker Swarm para Portainer + Traefik — v2
+# Druzzo — stack Docker Swarm para Portainer + Traefik — v2 (VERSÃO FINAL)
 # Domínio: druzzo.com.br (e www.druzzo.com.br)
 #
-# DIFERENÇA PARA A v1 (docker-stack.yml, mantida intacta):
-#   + 5 labels: middleware druzzo-redirect (HTTP -> HTTPS, permanente)
-#     e router druzzo-http no entrypoint "web" (porta 80).
-#   Sem isso, quem digitar http://druzzo.com.br não seria redirecionado
-#   para o HTTPS e ficaria sem resposta.
+# Verificada em 2026-12-11 contra o Traefik em execução (inspect do
+# serviço traefik_traefik). Tudo abaixo já foi confirmado no seu ambiente:
+#   - Rede do Traefik: "network_public" (nas 3 ocorrências do arquivo).
+#   - Certresolver: "letsencryptresolver" — o ÚNICO resolver do Traefik.
+#   - Entrypoints: "web" (:80) e "websecure" (:443), ambos existem.
+#   - O Traefik já redireciona HTTP -> HTTPS globalmente; o router
+#     druzzo-http e o middleware druzzo-redirect abaixo ficam como rede
+#     de segurança (não fazem falta, mas também não atrapalham).
+#   - Imagem: ghcr.io/devhmedeiros/site-druzzo:latest — já publicada no
+#     GHCR em 2026-12-10 (digest
+#     sha256:76391b9c1f66c3b4dd25176359c51a88edf930176acc5e434816e5023d153298).
+#     O build automático via Actions ainda não está ativo: o workflow
+#     precisa ser movido para .github/workflows/ pela interface web do
+#     GitHub (ver README.md).
+#   - O serviço roda no manager (onde estão o Traefik e a imagem local),
+#     para não cair num nó worker sem a imagem.
 #
-# RESSALVA: assume que o Traefik tem o entrypoint padrão "web" na porta 80.
-# Se o seu Traefik só define o "websecure", remova as 3 labels do
-# router druzzo-http (as duas do middleware podem ficar, sem uso).
+# ANTES DE SUBIR, SÓ FALTA CONFIRMAR UMA COISA:
+#   - O pull da imagem: se o pacote no GHCR ainda for privado, o
+#     Portainer precisa do registry ghcr.io cadastrado (Registries, com
+#     token read:packages) — ou o pacote precisa estar público. O deploy
+#     de ontem funcionou, então provavelmente já está certo; se a
+#     atualização falhar com erro de acesso à imagem, é aqui.
 #
-# ANTES DE SUBIR, CONFIRA ESTES PONTOS (o resto já está pronto):
-#   1. Imagem ........: ghcr.io/devhmedeiros/site-druzzo:latest, publicada
-#                      pelo GitHub Actions a cada push na branch main, após
-#                      subir o workflow .github/workflows/docker-publish.yml
-#                      (a integração não pode criar esse arquivo; suba-o
-#                      pela interface web do GitHub — ver README.md).
-#                      Como o repositório é privado, a imagem também nasce
-#                      privada: cadastre o registry ghcr.io no Portainer
-#                      (Registries) com um token com permissão read:packages,
-#                      ou deixe o pacote público nas configurações dele.
-#                      O Swarm não faz build, então a imagem precisa
-#                      existir no GHCR ANTES do deploy.
-#   2. Rede Traefik ..: a rede externa é "network_public" (confirmada).
-#                      Se um dia ela mudar, troque nas 3 ocorrências
-#                      (networks do serviço, networks no fim do arquivo
-#                      e traefik.docker.network).
-#   3. Certificado ...: o certresolver abaixo é "letsencryptresolver",
-#                      o resolver que já funciona no seu Traefik (confirmado
-#                      pelos logs). O Traefik precisa estar no entrypoint
-#                      "websecure".
-#
-# DNS: aponte os registros A de druzzo.com.br e www.druzzo.com.br para o
-# IP público do VPS na Hostinger antes (ou logo depois) do deploy, para o
-# Let's Encrypt conseguir emitir o certificado.
+# DNS: os registros A de druzzo.com.br e www.druzzo.com.br já apontam
+# para o VPS (o site já carrega); sem isso o Let's Encrypt não emite.
 # ============================================================================
 version: "3.8"
 
@@ -46,6 +38,9 @@ services:
       - network_public
     deploy:
       replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
       update_config:
         parallelism: 1
         delay: 10s
@@ -60,6 +55,7 @@ services:
         - "traefik.docker.network=network_public"
         - "traefik.http.routers.druzzo.rule=Host(`druzzo.com.br`) || Host(`www.druzzo.com.br`)"
         - "traefik.http.routers.druzzo.entrypoints=websecure"
+        - "traefik.http.routers.druzzo.tls=true"
         - "traefik.http.routers.druzzo.tls.certresolver=letsencryptresolver"
         - "traefik.http.services.druzzo.loadbalancer.server.port=80"
         - "traefik.http.middlewares.druzzo-redirect.redirectscheme.scheme=https"
