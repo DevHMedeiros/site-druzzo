@@ -12,10 +12,10 @@
 #                      Se um dia ela mudar, troque nas 3 ocorrências
 #                      (networks do serviço, networks no fim do arquivo
 #                      e traefik.docker.network).
-#   3. Certificado ...: o certresolver abaixo é "letsencrypt". Se o seu
-#                      Traefik usa outro nome (ex.: "le" ou "myresolver"),
-#                      troque em traefik.http.routers.druzzo.tls.certresolver.
-#                      O Traefik precisa estar no entrypoint "websecure".
+#   3. Certificado ...: o certresolver abaixo é "letsencryptresolver",
+#                      o resolver que já funciona no seu Traefik (confirmado
+#                      pelos logs). O Traefik precisa estar no entrypoint
+#                      "websecure".
 #
 # DNS: aponte os registros A de druzzo.com.br e www.druzzo.com.br para o
 # IP público do VPS na Hostinger antes (ou logo depois) do deploy, para o
@@ -44,7 +44,7 @@ services:
         - "traefik.docker.network=network_public"
         - "traefik.http.routers.druzzo.rule=Host(`druzzo.com.br`) || Host(`www.druzzo.com.br`)"
         - "traefik.http.routers.druzzo.entrypoints=websecure"
-        - "traefik.http.routers.druzzo.tls.certresolver=letsencrypt"
+        - "traefik.http.routers.druzzo.tls.certresolver=letsencryptresolver"
         - "traefik.http.services.druzzo.loadbalancer.server.port=80"
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
