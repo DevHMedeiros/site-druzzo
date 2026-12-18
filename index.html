@@ -543,7 +543,9 @@ textarea.am-input:focus{outline:none}
 .contact-info .ico{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.08);
   border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;font-size:17px}
 .contact-info small{display:block;color:#87a08f;font-weight:600}
-form.demo{background:#fff;color:var(--text);border-radius:24px;padding:34px;box-shadow:var(--shadow)}
+form.demo{position:relative;background:#fff;color:var(--text);border-radius:24px;padding:34px;box-shadow:var(--shadow)}
+form.demo .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+form.demo .btn[disabled]{opacity:.65;cursor:wait;transform:none}
 form.demo h3{margin:0 0 6px;font-size:23px}
 form.demo>p{color:var(--muted);margin:0 0 24px;font-size:15px}
 .field{margin-bottom:16px}
@@ -561,6 +563,8 @@ form.demo .btn{width:100%;justify-content:center}
 .form-ok{display:none;background:#e6faf1;border:1px solid #a9e8cb;color:#067a52;border-radius:14px;
   padding:15px 17px;font-weight:700;font-size:14.5px;margin-top:16px}
 .form-ok.show{display:block}
+.form-ok.err{background:#fdeeee;border-color:#f3c2c2;color:#8c2b2b}
+.form-ok a{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:2px}
 
 /* ---------- footer ---------- */
 footer{background:var(--ink);color:#9db4a6;padding:64px 0 40px;border-top:1px solid rgba(255,255,255,.08)}
@@ -1265,7 +1269,8 @@ druzzo.<span class="k">setUser</span>(<span class="s">"cliente-123"</span>, {
     </div>
     <form class="demo reveal" id="demoForm" novalidate>
       <h3>Solicitar demonstração</h3>
-      <p>Preencha os dados abaixo. Ao enviar, seu aplicativo de e-mail abrirá com a mensagem pronta para a equipe Druzzo.</p>
+      <p>Preencha os dados abaixo e nossa equipe retorna com uma demonstração do Druzzo Chat aplicada à sua realidade.</p>
+      <div class="hp" aria-hidden="true"><label for="f-website">Não preencha este campo</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="field-row">
         <div class="field"><label for="f-nome">Nome *</label><input id="f-nome" name="nome" required autocomplete="name" placeholder="Seu nome"></div>
         <div class="field"><label for="f-empresa">Empresa *</label><input id="f-empresa" name="empresa" required autocomplete="organization" placeholder="Nome da empresa"></div>
@@ -1283,8 +1288,8 @@ druzzo.<span class="k">setUser</span>(<span class="s">"cliente-123"</span>, {
         <input type="checkbox" id="f-consent" required>
         <span>Autorizo a Druzzo a tratar meus dados pessoais para responder a esta solicitação, conforme a <a href="#" data-open-privacy>Política de Privacidade</a> e a LGPD. Posso revogar este consentimento a qualquer momento. *</span>
       </label>
-      <button class="btn btn-primary" type="submit">Enviar solicitação →</button>
-      <div class="form-ok" id="formOk" role="status"></div>
+      <button class="btn btn-primary" type="submit" id="demoSubmit">Enviar solicitação →</button>
+      <div class="form-ok" id="formOk" role="status" aria-live="polite"></div>
     </form>
   </div>
 </section>
@@ -1739,22 +1744,52 @@ $("#cookieSave").addEventListener("click",function(){
 /* ---------- Formulário de demonstração ---------- */
 $("#demoForm").addEventListener("submit",function(e){
   e.preventDefault();
+  var form=e.currentTarget,btn=$("#demoSubmit"),ok=$("#formOk");
   var nome=$("#f-nome").value.trim(),empresa=$("#f-empresa").value.trim(),
       email=$("#f-email").value.trim(),canal=$("#f-canal").value,
-      msg=$("#f-msg").value.trim(),ok=$("#formOk");
+      msg=$("#f-msg").value.trim(),consentimento=$("#f-consent").checked,
+      website=$("#f-website").value;
+  function show(text,isErr){
+    ok.textContent=text;
+    ok.classList.toggle("err",!!isErr);
+    ok.classList.add("show");
+  }
+  if(btn.disabled)return;
   if(!nome||!empresa||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-    ok.textContent="Preencha nome, empresa e um e-mail válido para continuar.";
-    ok.classList.add("show");return;
+    show("Preencha nome, empresa e um e-mail válido para continuar.",true);return;
   }
-  if(!$("#f-consent").checked){
-    ok.textContent="Para enviar, é preciso autorizar o tratamento dos dados (LGPD) na caixa de consentimento acima.";
-    ok.classList.add("show");return;
+  if(!consentimento){
+    show("Para enviar, é preciso autorizar o tratamento dos dados (LGPD) na caixa de consentimento acima.",true);return;
   }
-  var body="Nome: "+nome+"\nEmpresa: "+empresa+"\nE-mail: "+email+"\nCanal principal: "+canal+"\n\nMensagem:\n"+(msg||"Quero uma demonstração do Druzzo Chat.")
-    +"\n\nConsentimento LGPD: autorizado pelo titular no site druzzo.com.br.";
-  ok.textContent="Tudo certo, "+nome.split(" ")[0]+"! Abrimos seu aplicativo de e-mail com a solicitação pronta — é só enviar. Obrigado pelo contato.";
-  ok.classList.add("show");
-  window.location.href="mailto:contato@druzzo.com.br?subject="+encodeURIComponent("Demonstração Druzzo Chat — "+empresa)+"&body="+encodeURIComponent(body);
+  var original=btn.textContent;
+  btn.disabled=true;
+  btn.textContent="Enviando...";
+  form.setAttribute("aria-busy","true");
+  ok.classList.remove("show","err");
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
+  fetch("/api/contato",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      nome:nome,empresa:empresa,email:email,canal:canal,
+      mensagem:msg,consentimento:consentimento,website:website
+    }),
+    signal:ctrl?ctrl.signal:undefined
+  }).then(function(res){
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    form.reset();
+    show("Obrigado, "+nome.split(" ")[0]+"! Recebemos sua solicitação — a equipe Druzzo retornará em breve com a demonstração.",false);
+  }).catch(function(){
+    ok.innerHTML="Não conseguimos enviar sua solicitação agora. Tente de novo em instantes ou fale com a gente pelo "+
+      '<a href="https://wa.me/5561984989920?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Druzzo%20e%20quero%20conhecer%20o%20Druzzo%20Chat." target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
+    ok.classList.add("err","show");
+  }).then(function(){
+    if(timer)clearTimeout(timer);
+    btn.disabled=false;
+    btn.textContent=original;
+    form.removeAttribute("aria-busy");
+  });
 });
 })();
 </script>

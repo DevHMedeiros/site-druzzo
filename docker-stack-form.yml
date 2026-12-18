@@ -1,0 +1,59 @@
+# Backend do formulário de demonstração da Druzzo.
+# Recebe POST em https://druzzo.com.br/api/contato e envia o pedido
+# por e-mail usando o Poste.io (mail.druzzo.com.br).
+#
+# Antes de subir:
+#   1. Crie a caixa atendimento@druzzo.com.br no painel do Poste.io.
+#   2. Build e push da imagem (pasta form-backend do repositório):
+#        docker build -t ghcr.io/devhmedeiros/druzzo-form:latest ./form-backend
+#        docker push ghcr.io/devhmedeiros/druzzo-form:latest
+#   3. Cole esta stack no Portainer e troque a senha abaixo pela senha
+#      real da caixa atendimento@druzzo.com.br.
+
+version: "3.8"
+
+services:
+  druzzo-form:
+    image: ghcr.io/devhmedeiros/druzzo-form:latest
+    environment:
+      # "mailserver" é o nome do serviço do Poste.io na rede interna.
+      # Se não resolver entre stacks, troque por mail.druzzo.com.br.
+      - SMTP_HOST=mailserver
+      - SMTP_PORT=587
+      - SMTP_STARTTLS=true
+      - SMTP_USER=atendimento@druzzo.com.br
+      - SMTP_PASSWORD=TROQUE_PELA_SENHA_DA_CAIXA
+      - MAIL_FROM=atendimento@druzzo.com.br
+      - MAIL_TO=atendimento@druzzo.com.br
+    networks:
+      - network_public
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      update_config:
+        order: start-first
+        failure_action: rollback
+      restart_policy:
+        condition: on-failure
+      labels:
+        - "traefik.enable=true"
+        - "traefik.docker.network=network_public"
+        - "traefik.http.routers.druzzo-form.rule=Host(`druzzo.com.br`) && PathPrefix(`/api`)"
+        - "traefik.http.routers.druzzo-form.entrypoints=websecure"
+        - "traefik.http.routers.druzzo-form.tls=true"
+        - "traefik.http.routers.druzzo-form.tls.certresolver=letsencryptresolver"
+        - "traefik.http.routers.druzzo-form.priority=100"
+        - "traefik.http.routers.druzzo-form.service=druzzo-form"
+        - "traefik.http.services.druzzo-form.loadbalancer.server.port=8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  network_public:
+    external: true

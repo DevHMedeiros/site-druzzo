@@ -48,7 +48,7 @@ Como o repositório é privado, a imagem no GHCR também é privada: no Portaine
 ## Atualizar o site depois
 
 1. Substitua o `index.html` por uma nova exportação do site e suba para o GitHub (`git add -A && git commit -m "..." && git push`).
-2. O GitHub Actions builda e publica a nova imagem `latest` automaticamente.
+2. No manager1: `git pull`, `docker build -t ghcr.io/devhmedeiros/site-druzzo:latest .` e `docker push ghcr.io/devhmedeiros/site-druzzo:latest` (build manual; o Actions não está ativo).
 3. No Portainer, em **Stacks → druzzo → Update the stack** (ou, via CLI no manager: `docker service update --image ghcr.io/devhmedeiros/site-druzzo:latest druzzo_druzzo-site`), para os nós baixarem a imagem nova. Se o serviço estiver com a tag `latest`, pode forçar a atualização com `docker service update --force druzzo_druzzo-site`.
 
 ## Solução de problemas
@@ -57,3 +57,28 @@ Como o repositório é privado, a imagem no GHCR também é privada: no Portaine
 - **404 do Traefik**: geralmente é a regra `Host(...)` ou a rede — confira o domínio e o nome da rede no `docker-stack-v2.yml`.
 - **Certificado não emitido**: DNS ainda não propagou ou o certresolver está com outro nome. Confira os logs do Traefik.
 - **Imagem não encontrada / acesso negado ao baixar**: confira se o run do Actions terminou e se o Portainer tem o registry `ghcr.io` cadastrado (a imagem é privada enquanto o repositório for privado).
+
+## Formulário de demonstração (backend de e-mail)
+
+O formulário do site envia os pedidos para `POST /api/contato`, atendido pelo
+serviço `druzzo-form` (pasta `form-backend/`), que manda o e-mail pelo
+Poste.io (`mail.druzzo.com.br`) para a caixa `atendimento@druzzo.com.br`,
+com Reply-To para o e-mail do cliente.
+
+Para subir (uma vez):
+
+1. Crie a caixa `atendimento@druzzo.com.br` no painel do Poste.io.
+2. No manager1, build e push da imagem:
+   `docker build -t ghcr.io/devhmedeiros/druzzo-form:latest ./form-backend`
+   `docker push ghcr.io/devhmedeiros/druzzo-form:latest`
+3. No Portainer, crie a stack `druzzo-form` colando o `docker-stack-form.yml`
+   e troque `TROQUE_PELA_SENHA_DA_CAIXA` pela senha real da caixa.
+4. Confira: `curl https://druzzo.com.br/api/contato` deve responder JSON
+   (404/405 é esperado em GET; o formulário usa POST).
+
+Se o serviço não conseguir falar com o Poste.io pelo nome interno
+`mailserver`, troque a variável `SMTP_HOST` para `mail.druzzo.com.br`
+na stack e atualize — não precisa rebuildar a imagem.
+
+Ordem importa: suba o `druzzo-form` antes de publicar a versão do site
+com o formulário novo, senão o formulário mostra erro até o backend subir.
