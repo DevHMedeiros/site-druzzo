@@ -1275,8 +1275,9 @@ druzzo.<span class="k">setUser</span>(<span class="s">"cliente-123"</span>, {
         <div class="field"><label for="f-nome">Nome *</label><input id="f-nome" name="nome" required autocomplete="name" placeholder="Seu nome"></div>
         <div class="field"><label for="f-empresa">Empresa *</label><input id="f-empresa" name="empresa" required autocomplete="organization" placeholder="Nome da empresa"></div>
       </div>
+      <div class="field"><label for="f-email">E-mail corporativo *</label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="voce@empresa.com.br"></div>
       <div class="field-row">
-        <div class="field"><label for="f-email">E-mail corporativo *</label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="voce@empresa.com.br"></div>
+        <div class="field"><label for="f-whatsapp">WhatsApp *</label><input id="f-whatsapp" name="whatsapp" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(61) 99999-9999"></div>
         <div class="field"><label for="f-canal">Canal principal</label>
           <select id="f-canal" name="canal">
             <option>WhatsApp</option><option>Instagram</option><option>Facebook</option><option>Telegram</option>
@@ -1742,11 +1743,30 @@ $("#cookieSave").addEventListener("click",function(){
 });
 
 /* ---------- Formulário de demonstração ---------- */
+/* Máscara de telefone brasileiro enquanto digita: (61) 99999-9999
+   (aceita também fixo com 10 dígitos: (61) 3333-4444). */
+function mascaraTelefone(valor){
+  var d=String(valor||"").replace(/\D/g,"");
+  if(d.length>11&&d.indexOf("55")===0)d=d.slice(2); /* colou com +55 */
+  d=d.slice(0,11);
+  if(!d)return "";
+  if(d.length<=2)return "("+d;
+  var numero=d.slice(2);
+  if(numero.length<=4)return "("+d.slice(0,2)+") "+numero;
+  if(d.length<=10)return "("+d.slice(0,2)+") "+numero.slice(0,4)+"-"+numero.slice(4);
+  return "("+d.slice(0,2)+") "+numero.slice(0,5)+"-"+numero.slice(5);
+}
+var campoWhats=$("#f-whatsapp");
+campoWhats.addEventListener("input",function(){
+  var formatado=mascaraTelefone(campoWhats.value);
+  if(campoWhats.value!==formatado)campoWhats.value=formatado;
+});
 $("#demoForm").addEventListener("submit",function(e){
   e.preventDefault();
   var form=e.currentTarget,btn=$("#demoSubmit"),ok=$("#formOk");
   var nome=$("#f-nome").value.trim(),empresa=$("#f-empresa").value.trim(),
-      email=$("#f-email").value.trim(),canal=$("#f-canal").value,
+      email=$("#f-email").value.trim(),whatsapp=mascaraTelefone(campoWhats.value),
+      canal=$("#f-canal").value,
       msg=$("#f-msg").value.trim(),consentimento=$("#f-consent").checked,
       website=$("#f-website").value;
   function show(text,isErr){
@@ -1757,6 +1777,11 @@ $("#demoForm").addEventListener("submit",function(e){
   if(btn.disabled)return;
   if(!nome||!empresa||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
     show("Preencha nome, empresa e um e-mail válido para continuar.",true);return;
+  }
+  var whatsappDigitos=whatsapp.replace(/\D/g,"");
+  if(whatsappDigitos.length<10||whatsappDigitos.length>11){
+    show("Informe um WhatsApp válido com DDD, ex.: (61) 99999-9999.",true);
+    campoWhats.focus();return;
   }
   if(!consentimento){
     show("Para enviar, é preciso autorizar o tratamento dos dados (LGPD) na caixa de consentimento acima.",true);return;
@@ -1772,7 +1797,7 @@ $("#demoForm").addEventListener("submit",function(e){
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify({
-      nome:nome,empresa:empresa,email:email,canal:canal,
+      nome:nome,empresa:empresa,email:email,whatsapp:whatsapp,canal:canal,
       mensagem:msg,consentimento:consentimento,website:website
     }),
     signal:ctrl?ctrl.signal:undefined

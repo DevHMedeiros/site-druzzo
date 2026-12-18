@@ -63,6 +63,13 @@ def clean(value, limit):
     return value.strip()[:limit]
 
 
+def wa_link(whatsapp):
+    digits = re.sub(r"\D", "", whatsapp)
+    if len(digits) in (10, 11):
+        digits = "55" + digits
+    return f"https://wa.me/{digits}" if digits else ""
+
+
 def send_email(data):
     agora = datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y às %H:%M")
     msg = EmailMessage()
@@ -76,6 +83,7 @@ def send_email(data):
         f"Nome: {data['nome']}\n"
         f"Empresa: {data['empresa']}\n"
         f"E-mail corporativo: {data['email']}\n"
+        f"WhatsApp: {data['whatsapp']} ({wa_link(data['whatsapp'])})\n"
         f"Canal principal: {data['canal'] or 'Não informado'}\n\n"
         "Como podemos ajudar:\n"
         f"{data['mensagem'] or '(sem mensagem)'}\n\n"
@@ -144,12 +152,16 @@ class Handler(BaseHTTPRequestHandler):
             "nome": clean(raw.get("nome"), 120),
             "empresa": clean(raw.get("empresa"), 120),
             "email": clean(raw.get("email"), 160),
+            "whatsapp": clean(raw.get("whatsapp"), 30),
             "canal": clean(raw.get("canal"), 60),
             "mensagem": clean(raw.get("mensagem"), 2000),
         }
 
         if not data["nome"] or not data["empresa"] or not EMAIL_RE.match(data["email"]):
             self.reply(422, {"ok": False, "erro": "Confira nome, empresa e e-mail e tente de novo."})
+            return
+        if not 10 <= len(re.sub(r"\D", "", data["whatsapp"])) <= 13:
+            self.reply(422, {"ok": False, "erro": "Confira o número de WhatsApp com DDD e tente de novo."})
             return
         if raw.get("consentimento") is not True:
             self.reply(422, {"ok": False, "erro": "É preciso autorizar o tratamento dos dados para enviar."})
