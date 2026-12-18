@@ -68,6 +68,20 @@ header{position:sticky;top:0;z-index:60;background:rgba(9,38,29,.94);backdrop-fi
 /* ---------- hero ---------- */
 .hero{background:var(--ink);
   color:#fff;padding:84px 0 96px;overflow:hidden;position:relative}
+.hero .wrap{position:relative;z-index:1}
+/* feixes convergindo: canais chegando numa conversa só */
+.hero-beams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.beam-base use{fill:none;stroke:rgba(168,216,190,.09);stroke-width:1}
+.beam{fill:none;stroke-linecap:round;stroke-dasharray:20 80;
+  animation:beamTravel var(--t,7s) linear infinite;animation-delay:var(--dl,0s)}
+.beam-tail{stroke-width:1.6;opacity:.22}
+.beam-head{stroke-width:1.9;stroke-dasharray:7 93;opacity:.85;
+  animation-delay:calc(var(--dl,0s) - var(--t,7s)*.13)}
+.beam.amber{stroke:var(--accent)}
+.beam.mint{stroke:#79d2a4}
+@keyframes beamTravel{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.hero.beams-paused .beam{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.beam{display:none}}
 .hero-grid{max-width:880px;margin-inline:auto;text-align:center}
 .hero p.lead{margin-inline:auto}
 .hero-ctas,.hero-note,.hero-chips{justify-content:center}
@@ -698,6 +712,55 @@ footer{background:var(--ink);color:#9db4a6;padding:64px 0 40px;border-top:1px so
 <main id="inicio">
 <!-- ================= HERO ================= -->
 <div class="hero">
+  <svg class="hero-beams" viewBox="0 0 1440 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="bm1" pathLength="100" d="M-40,40 C260,30 520,150 705,268"/>
+      <path id="bm2" pathLength="100" d="M-40,190 C240,190 500,240 695,292"/>
+      <path id="bm3" pathLength="100" d="M-40,380 C260,370 510,330 700,312"/>
+      <path id="bm4" pathLength="100" d="M-40,580 C280,540 540,420 715,338"/>
+      <path id="bm5" pathLength="100" d="M1480,40 C1180,30 920,150 735,268"/>
+      <path id="bm6" pathLength="100" d="M1480,190 C1200,190 940,240 745,292"/>
+      <path id="bm7" pathLength="100" d="M1480,380 C1180,370 930,330 740,312"/>
+      <path id="bm8" pathLength="100" d="M1480,580 C1160,540 900,420 725,338"/>
+      <path id="bm9" pathLength="100" d="M220,-40 C330,110 560,210 700,275"/>
+      <path id="bm10" pathLength="100" d="M560,-40 C610,90 670,190 712,278"/>
+      <path id="bm11" pathLength="100" d="M880,-40 C830,90 770,190 728,278"/>
+      <path id="bm12" pathLength="100" d="M1220,-40 C1110,110 880,210 740,275"/>
+      <path id="bm13" pathLength="100" d="M260,820 C380,620 580,440 705,345"/>
+      <path id="bm14" pathLength="100" d="M1180,820 C1060,620 860,440 735,345"/>
+      <radialGradient id="beamFade">
+        <stop offset="0%" stop-color="#000" stop-opacity=".62"/>
+        <stop offset="55%" stop-color="#000" stop-opacity=".3"/>
+        <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+      </radialGradient>
+      <mask id="beamMask">
+        <rect width="1440" height="780" fill="#fff"/>
+        <ellipse cx="720" cy="302" rx="450" ry="250" fill="url(#beamFade)"/>
+      </mask>
+    </defs>
+    <g class="beam-base">
+      <use href="#bm1"/><use href="#bm2"/><use href="#bm3"/><use href="#bm4"/>
+      <use href="#bm5"/><use href="#bm6"/><use href="#bm7"/><use href="#bm8"/>
+      <use href="#bm9"/><use href="#bm10"/><use href="#bm11"/><use href="#bm12"/>
+      <use href="#bm13"/><use href="#bm14"/>
+    </g>
+    <g mask="url(#beamMask)">
+      <use class="beam beam-tail amber" href="#bm1" style="--t:7.5s;--dl:-1.4s"/><use class="beam beam-head amber" href="#bm1" style="--t:7.5s;--dl:-1.4s"/>
+      <use class="beam beam-tail mint" href="#bm2" style="--t:8.6s;--dl:-4.9s"/><use class="beam beam-head mint" href="#bm2" style="--t:8.6s;--dl:-4.9s"/>
+      <use class="beam beam-tail amber" href="#bm3" style="--t:6.8s;--dl:-3.1s"/><use class="beam beam-head amber" href="#bm3" style="--t:6.8s;--dl:-3.1s"/>
+      <use class="beam beam-tail mint" href="#bm4" style="--t:9.4s;--dl:-6.2s"/><use class="beam beam-head mint" href="#bm4" style="--t:9.4s;--dl:-6.2s"/>
+      <use class="beam beam-tail mint" href="#bm5" style="--t:7.9s;--dl:-5.6s"/><use class="beam beam-head mint" href="#bm5" style="--t:7.9s;--dl:-5.6s"/>
+      <use class="beam beam-tail amber" href="#bm6" style="--t:8.2s;--dl:-2.3s"/><use class="beam beam-head amber" href="#bm6" style="--t:8.2s;--dl:-2.3s"/>
+      <use class="beam beam-tail mint" href="#bm7" style="--t:7.1s;--dl:-0.6s"/><use class="beam beam-head mint" href="#bm7" style="--t:7.1s;--dl:-0.6s"/>
+      <use class="beam beam-tail amber" href="#bm8" style="--t:9.8s;--dl:-7.7s"/><use class="beam beam-head amber" href="#bm8" style="--t:9.8s;--dl:-7.7s"/>
+      <use class="beam beam-tail mint" href="#bm9" style="--t:6.4s;--dl:-2.8s"/><use class="beam beam-head mint" href="#bm9" style="--t:6.4s;--dl:-2.8s"/>
+      <use class="beam beam-tail amber" href="#bm10" style="--t:5.9s;--dl:-4.1s"/><use class="beam beam-head amber" href="#bm10" style="--t:5.9s;--dl:-4.1s"/>
+      <use class="beam beam-tail mint" href="#bm11" style="--t:6.1s;--dl:-1.1s"/><use class="beam beam-head mint" href="#bm11" style="--t:6.1s;--dl:-1.1s"/>
+      <use class="beam beam-tail amber" href="#bm12" style="--t:6.6s;--dl:-5.2s"/><use class="beam beam-head amber" href="#bm12" style="--t:6.6s;--dl:-5.2s"/>
+      <use class="beam beam-tail amber" href="#bm13" style="--t:9.1s;--dl:-3.8s"/><use class="beam beam-head amber" href="#bm13" style="--t:9.1s;--dl:-3.8s"/>
+      <use class="beam beam-tail mint" href="#bm14" style="--t:8.8s;--dl:-6.9s"/><use class="beam beam-head mint" href="#bm14" style="--t:8.8s;--dl:-6.9s"/>
+    </g>
+  </svg>
   <div class="wrap">
     <div class="hero-grid">
       <div>
@@ -1602,6 +1665,14 @@ if("IntersectionObserver" in window){
   })},{threshold:.12});
   $$(".reveal").forEach(function(el){io.observe(el)});
 }else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
+
+/* ---------- Feixes do hero: pausa fora da tela ---------- */
+var heroEl=$(".hero");
+if(heroEl&&"IntersectionObserver" in window){
+  new IntersectionObserver(function(es){
+    heroEl.classList.toggle("beams-paused",!es[0].isIntersecting);
+  }).observe(heroEl);
+}
 
 /* ---------- Toast ---------- */
 var toast=$("#toast"),toastTimer;
