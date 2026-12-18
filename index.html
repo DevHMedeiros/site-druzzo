@@ -68,10 +68,12 @@ header{position:sticky;top:0;z-index:60;background:rgba(9,38,29,.94);backdrop-fi
 /* ---------- hero ---------- */
 .hero{background:var(--ink);
   color:#fff;padding:84px 0 96px;overflow:hidden;position:relative}
-.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero-grid{max-width:880px;margin-inline:auto;text-align:center}
+.hero p.lead{margin-inline:auto}
+.hero-ctas,.hero-note,.hero-chips{justify-content:center}
 .hero .tag{background:rgba(233,161,59,.14);border-color:rgba(233,161,59,.45);color:#f0c98a}
-.hero h1{font-size:clamp(40px,5.6vw,64px);font-weight:800;margin:0 0 22px}
-.hero p.lead{color:#c7d8cd;font-size:19px;margin:0 0 34px;max-width:540px}
+.hero h1{font-size:clamp(44px,6.6vw,74px);font-weight:800;margin:0 0 22px}
+.hero p.lead{color:#c7d8cd;font-size:19px;margin:0 0 34px;max-width:700px}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
 .hero-note{color:#87a08f;font-size:14px;font-weight:600;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .hero-note .sep{opacity:.5}
@@ -80,44 +82,6 @@ header{position:sticky;top:0;z-index:60;background:rgba(9,38,29,.94);backdrop-fi
   background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#edf4ef}
 .chip i{width:9px;height:9px;border-radius:3px;flex:none}
 
-/* inbox mockup */
-.inbox{background:#fff;color:var(--text);border-radius:24px;box-shadow:0 50px 110px -30px rgba(0,0,0,.65);overflow:hidden;text-align:left}
-.inbox-top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);background:#fafbfa}
-.inbox-top .dots{display:flex;gap:6px}
-.inbox-top .dots i{width:11px;height:11px;border-radius:50%}
-.inbox-top strong{font-family:'Sora';font-size:14.5px}
-.inbox-top .live{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#0e7a4c}
-.inbox-top .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 4px rgba(30,158,99,.22)}
-.inbox-body{display:grid;grid-template-columns:196px 1fr;min-height:392px}
-.conv-list{border-right:1px solid var(--line);background:#fafbfa;padding:10px}
-.conv{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:14px;padding:11px 10px;align-items:flex-start}
-.conv:hover{background:#eef3ee}
-.conv.active{background:#e4efe7}
-.avatar{width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;position:relative}
-.avatar .chan{position:absolute;right:-4px;bottom:-4px;width:16px;height:16px;border-radius:5px;border:2px solid #fff}
-.conv-meta{min-width:0;flex:1}
-.conv-meta b{display:block;font-size:13.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.conv-meta span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.conv time{font-size:11px;color:#8a9a90;font-weight:700;flex:none}
-.unread{background:var(--brand);color:#fff;font-size:10.5px;font-weight:800;border-radius:999px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px}
-.chat-pane{display:flex;flex-direction:column}
-.chat-head{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px}
-.chat-head b{font-size:15px;display:block;line-height:1.2}
-.chat-head span{font-size:12.5px;color:var(--muted);font-weight:600}
-.chat-head .assign{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--brand-d);background:#e4efe7;padding:5px 11px;border-radius:999px;white-space:nowrap}
-.chat-msgs{flex:1;padding:18px;display:flex;flex-direction:column;gap:10px;background:#f7faf7}
-.msg{max-width:82%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.45}
-.msg.in{background:#edf1ed;border-bottom-left-radius:5px;align-self:flex-start}
-.msg.out{background:var(--brand);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
-.msg small{display:block;font-size:10.5px;opacity:.65;margin-top:4px;font-weight:700}
-.quick{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 4px}
-.quick button{border:1.5px dashed #b9d2c2;background:#f4f9f5;color:var(--brand-d);font-weight:800;font-size:12.5px;
-  border-radius:999px;padding:8px 14px;min-height:38px}
-.quick button:hover{background:#e4efe7}
-.chat-input{display:flex;gap:10px;padding:12px 18px 18px}
-.chat-input input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:0 18px;font:inherit;font-size:14px;min-height:46px;min-width:0}
-.chat-input input:focus{outline:2px solid var(--brand);outline-offset:1px}
-.send-btn{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:var(--brand);color:#fff;font-size:18px;display:grid;place-items:center}
 .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:70px;padding-top:38px;border-top:1px solid rgba(255,255,255,.12)}
 .hero-stats b{font-family:'Sora';font-size:32px;display:block;line-height:1.1}
 .hero-stats span{color:#9db4a6;font-weight:600;font-size:14px}
@@ -219,7 +183,7 @@ header{position:sticky;top:0;z-index:60;background:rgba(9,38,29,.94);backdrop-fi
   --app-note:#fff7d1;--app-note-border:#ecdc96;--app-note-text:#4a3f10;--app-banner:#eef1ee;
   --app-ai:#e9e4fb;--app-ai-text:#4b3a8f;--app-send:#c9e4fb;--app-send-text:#5b8fc4;
   display:grid;grid-template-columns:50px 196px 276px minmax(0,1fr) 248px;
-  background:var(--app-bg);color:var(--app-text);font-size:13px;line-height:1.45;text-align:left;min-height:618px}
+  background:var(--app-bg);color:var(--app-text);font-size:13px;line-height:1.45;text-align:left;height:648px}
 .theme-frame[data-theme="dark"] .app-mock{
   --app-bg:#15181d;--app-panel:#191d23;--app-border:rgba(255,255,255,.09);--app-text:#eef2ef;--app-muted:#9aa7a0;
   --app-hover:#22272f;--app-active:#26313a;--app-chip:#262c34;--app-blue:#1f8ef1;--app-link:#4db2f7;
@@ -258,7 +222,9 @@ header{position:sticky;top:0;z-index:60;background:rgba(9,38,29,.94);backdrop-fi
 .am-tabs .on{color:var(--app-link);box-shadow:inset 0 -2px 0 var(--app-link)}
 .am-tabs em{font-style:normal;font-size:11px;background:var(--app-chip);color:var(--app-muted);padding:1px 7px;border-radius:999px}
 .am-tabs .on em{background:var(--app-blue);color:#fff}
-.am-conv{display:flex;gap:10px;padding:13px 16px;border-bottom:1px solid var(--app-border);position:relative}
+.am-conv{display:flex;gap:10px;padding:13px 16px;width:100%;background:none;border:0;border-bottom:1px solid var(--app-border);position:relative;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.am-conv:hover{background:var(--app-hover)}
+.am-conv:focus-visible{outline:2px solid var(--app-link);outline-offset:-2px}
 .am-conv.on{background:var(--app-panel)}
 .am-conv.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--app-blue)}
 .am-ava{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12.5px;position:relative}
@@ -288,10 +254,19 @@ header{position:sticky;top:0;z-index:60;background:rgba(9,38,29,.94);backdrop-fi
 .am-chat-tabs{display:flex;gap:20px;padding:11px 18px 0;border-bottom:1px solid var(--app-border);font-weight:700;color:var(--app-muted)}
 .am-chat-tabs span{padding-bottom:9px}
 .am-chat-tabs .on{color:var(--app-link);box-shadow:inset 0 -2px 0 var(--app-link)}
-.am-msgs{flex:1;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.am-msgs{flex:1;min-height:0;overflow-y:auto;scroll-behavior:smooth;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
 .am-banner{align-self:center;background:var(--app-banner);border-radius:9px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--app-text);text-align:center}
 .am-banner span{color:var(--app-muted)}
-.am-msg{max-width:88%;border-radius:14px;padding:13px 16px;font-size:13.5px;line-height:1.55}
+.am-msg{max-width:88%;border-radius:14px;padding:13px 16px;font-size:13.5px;line-height:1.55;animation:am-msg-in .35s ease both}
+@keyframes am-msg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.am-msg.in{align-self:flex-start;background:var(--app-banner);border-bottom-left-radius:5px}
+.am-typing{align-self:flex-start;background:var(--app-banner);border-radius:14px;border-bottom-left-radius:5px;
+  padding:10px 14px;font-size:12.5px;font-weight:700;color:var(--app-muted);display:inline-flex;gap:9px;align-items:center;animation:am-msg-in .3s ease both}
+.am-dots{display:inline-flex;gap:3.5px}
+.am-dots i{width:6px;height:6px;border-radius:50%;background:var(--app-muted);animation:am-dot 1.1s ease-in-out infinite}
+.am-dots i:nth-child(2){animation-delay:.15s}.am-dots i:nth-child(3){animation-delay:.3s}
+@keyframes am-dot{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-3px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.am-msg,.am-typing{animation:none}.am-dots i{animation:none}.am-msgs{scroll-behavior:auto}}
 .am-msg.out{align-self:flex-end;background:var(--app-blue);color:#fff;border-bottom-right-radius:5px}
 .am-msg.note{align-self:flex-end;background:var(--app-note);border:1px solid var(--app-note-border);color:var(--app-note-text);border-bottom-right-radius:5px}
 .am-msg p{margin:0 0 8px}.am-msg p:last-child{margin-bottom:0}
@@ -305,14 +280,26 @@ header{position:sticky;top:0;z-index:60;background:rgba(9,38,29,.94);backdrop-fi
 .theme-frame[data-theme="dark"] .am-comp-tabs .note-tab{color:#f0c94e}
 .am-toolbar{display:flex;gap:18px;padding:10px 18px 2px;color:var(--app-muted);font-weight:800;font-size:13px}
 .am-toolbar .it{font-style:italic;font-family:Georgia,serif}
-.am-input{padding:8px 18px 4px;color:var(--app-muted);font-size:13.5px;min-height:44px}
+.am-composer:focus-within{box-shadow:inset 0 2px 0 var(--app-link)}
+.am-quick{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:12px 18px 0}
+.am-quick span{font-size:11.5px;font-weight:800;color:var(--app-muted);text-transform:uppercase;letter-spacing:.05em}
+.am-quick button{border:1.5px dashed var(--app-border);background:var(--app-panel);color:var(--app-text);
+  font-weight:800;font-size:12px;border-radius:999px;padding:7px 13px;min-height:34px;cursor:pointer}
+.am-quick button:hover{border-color:var(--app-link);color:var(--app-link)}
+.am-quick button:focus-visible,.am-send:focus-visible{outline:2px solid var(--app-link);outline-offset:2px}
+textarea.am-input{width:calc(100% - 36px);margin:8px 18px 2px;border:0;background:transparent;resize:none;
+  font:inherit;font-size:13.5px;line-height:1.5;color:var(--app-text);padding:6px 0;min-height:44px}
+textarea.am-input::placeholder{color:var(--app-muted)}
+textarea.am-input:focus{outline:none}
 .am-comp-foot{display:flex;align-items:center;gap:8px;padding:8px 14px 14px;flex-wrap:wrap}
 .am-tool{width:36px;height:36px;border-radius:10px;background:var(--app-chip);display:grid;place-items:center;color:var(--app-muted)}
 .am-tool svg{width:18px;height:18px}
 .am-ai{background:var(--app-ai);color:var(--app-ai-text);font-weight:800;border-radius:10px;padding:9px 14px;
   display:inline-flex;gap:7px;align-items:center;position:relative}
 .am-ai::after{content:"";position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:var(--app-blue)}
-.am-send{margin-left:auto;background:var(--app-send);color:var(--app-send-text);font-weight:800;border-radius:10px;padding:10px 16px;white-space:nowrap}
+.am-send{margin-left:auto;background:var(--app-blue);color:#fff;border:0;font:inherit;font-weight:800;border-radius:10px;padding:10px 18px;min-height:40px;white-space:nowrap;cursor:pointer}
+.am-send:hover{filter:brightness(1.1)}
+.am-send:active{transform:translateY(1px)}
 .am-detail{border-left:1px solid var(--app-border);background:var(--app-panel);padding:18px;overflow:hidden}
 .am-detail .am-ava{width:52px;height:52px;font-size:17px;margin-bottom:11px}
 .am-detail h4{margin:0 0 3px;font-family:'Sora';font-size:16.5px}
@@ -332,16 +319,16 @@ header{position:sticky;top:0;z-index:60;background:rgba(9,38,29,.94);backdrop-fi
   .app-mock{grid-template-columns:50px 176px 248px minmax(0,1fr) 224px}
 }
 @media(max-width:920px){
-  .app-mock{grid-template-columns:50px 252px minmax(0,1fr);min-height:0}
+  .app-mock{grid-template-columns:50px 252px minmax(0,1fr);height:620px}
   .am-side,.am-detail{display:none}
 }
 @media(max-width:640px){
-  .app-mock{grid-template-columns:minmax(0,1fr)}
+  .app-mock{grid-template-columns:minmax(0,1fr);height:auto}
+  .am-msgs{max-height:360px;min-height:220px}
   .am-rail{display:none}
   .am-list{border-right:0;border-bottom:1px solid var(--app-border)}
   .am-conv{padding:10px 14px}
   .am-conv-main p,.am-conv .am-labels,.am-more{display:none}
-  .am-conv:nth-child(n+6){display:none}
   .am-msg{max-width:96%}
   .am-resolve{padding:8px 12px}
 }
@@ -668,11 +655,7 @@ footer{background:var(--ink);color:#9db4a6;padding:64px 0 40px;border-top:1px so
 @media(max-width:640px){
   .wrap{width:calc(100% - 32px)}
   .hero{padding:52px 0 64px}
-  .inbox-body{grid-template-columns:1fr;min-height:0}
-  .conv-list{display:flex;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:10px}
   .code pre{white-space:pre-wrap;word-break:break-word;font-size:12.5px;padding:18px}
-  .conv{flex:none;width:auto;padding:8px}
-  .conv-meta,.conv time{display:none}
   .chan-grid,.feat-grid,.lgpd-grid,.rights ul{grid-template-columns:1fr}
   .hero-stats{grid-template-columns:repeat(2,1fr)}
   .field-row{grid-template-columns:1fr}
@@ -737,34 +720,6 @@ footer{background:var(--ink);color:#9db4a6;padding:64px 0 40px;border-top:1px so
         </div>
       </div>
 
-      <!-- Painel demonstrativo interativo -->
-      <div class="inbox" aria-label="Demonstração do painel Druzzo Chat">
-        <div class="inbox-top">
-          <span class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
-          <strong>Druzzo Chat — Caixa de entrada</strong>
-          <span class="live">Ao vivo</span>
-        </div>
-        <div class="inbox-body">
-          <div class="conv-list" id="convList" role="tablist" aria-label="Conversas por canal"></div>
-          <div class="chat-pane">
-            <div class="chat-head">
-              <span class="avatar" id="chatAvatar" style="background:#25d366">M</span>
-              <span><b id="chatName">Mariana Costa</b><span id="chatChan">via WhatsApp</span></span>
-              <span class="assign" id="chatAssign">Atribuído a você</span>
-            </div>
-            <div class="chat-msgs" id="chatMsgs"></div>
-            <div class="quick" aria-label="Respostas salvas">
-              <button type="button" data-quick="Olá! Obrigado pelo contato. Como posso ajudar?">👋 Saudação</button>
-              <button type="button" data-quick="Claro! Vou verificar e já retorno com as informações.">⏳ Verificando</button>
-              <button type="button" data-quick="Perfeito, ficou agendado. Qualquer dúvida, é só chamar por aqui!">✅ Confirmar</button>
-            </div>
-            <form class="chat-input" id="chatForm">
-              <input id="chatText" type="text" placeholder="Escreva uma resposta…" aria-label="Escreva uma resposta" autocomplete="off">
-              <button class="send-btn" type="submit" aria-label="Enviar mensagem">➤</button>
-            </form>
-          </div>
-        </div>
-      </div>
     </div>
 
     <div class="hero-stats">
@@ -815,7 +770,7 @@ footer{background:var(--ink);color:#9db4a6;padding:64px 0 40px;border-top:1px so
       <p>Automação e organização para a equipe responder mais rápido — sem perder o toque humano.</p>
     </div>
     <div class="feat-grid">
-      <article class="feat reveal"><span class="num">01</span><h3>Respostas salvas</h3><p>Melhore a taxa de resposta adicionando respostas prontas para as perguntas frequentes. Um clique e a mensagem está enviada — experimente no painel demonstrativo acima.</p></article>
+      <article class="feat reveal"><span class="num">01</span><h3>Respostas salvas</h3><p>Melhore a taxa de resposta adicionando respostas prontas para as perguntas frequentes. Um clique e a mensagem está enviada — experimente na caixa de entrada interativa da seção Integrações, mais abaixo.</p></article>
       <article class="feat reveal"><span class="num">02</span><h3>Atribuição automática</h3><p>O Druzzo Chat atribui cada conversa de forma inteligente aos agentes com acesso à caixa de entrada, conforme disponibilidade e carga de trabalho.</p></article>
       <article class="feat reveal"><span class="num">03</span><h3>Continuidade da conversa</h3><p>Se o cliente informar o e-mail no widget do site, ele recebe uma mensagem com o nome do agente e pode continuar a conversa pelo e-mail, sem começar do zero.</p></article>
       <article class="feat reveal"><span class="num">04</span><h3>Suporte multilíngue</h3><p>Interface e atendimento em mais de 10 idiomas, para equipes e clientes em qualquer lugar do mundo.</p></article>
@@ -889,7 +844,7 @@ footer{background:var(--ink);color:#9db4a6;padding:64px 0 40px;border-top:1px so
     <div class="sec-head reveal">
       <span class="tag">Flow Builder · temas · integrações</span>
       <h2>Monte seus fluxos. Conecte suas ferramentas. <span class="grad-text">Atenda do seu jeito.</span></h2>
-      <p>Com o <strong>Flow Builder</strong>, você monta os fluxos do seu atendimento. A caixa de entrada funciona em <strong>tema claro ou escuro</strong> — alterne abaixo e veja — e as integrações conectam o Druzzo Chat às ferramentas que sua empresa já usa.</p>
+      <p>Com o <strong>Flow Builder</strong>, você monta os fluxos do seu atendimento. A caixa de entrada funciona em <strong>tema claro ou escuro</strong> — alterne abaixo, clique nas conversas e responda como no uso real — e as integrações conectam o Druzzo Chat às ferramentas que sua empresa já usa.</p>
     </div>
 
     <!-- Caixa de entrada real: tema claro x tema escuro -->
@@ -906,7 +861,7 @@ footer{background:var(--ink);color:#9db4a6;padding:64px 0 40px;border-top:1px so
             Tema escuro</button>
         </div>
       </div>
-      <div class="app-mock" aria-label="Caixa de entrada do Druzzo Chat com lista de conversas, conversa aberta, nota privada e painel do contato">
+      <div class="app-mock" aria-label="Caixa de entrada interativa do Druzzo Chat: clique nas conversas e responda para testar">
         <!-- barra de ícones -->
         <div class="am-rail" aria-hidden="true">
           <span class="am-logo"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
@@ -951,109 +906,64 @@ footer{background:var(--ink);color:#9db4a6;padding:64px 0 40px;border-top:1px so
           <div class="am-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Buscar nas conversas</div>
           <div class="am-list-head"><b>Conversas</b><span class="am-open-chip">Abertas</span></div>
           <div class="am-tabs"><span class="on">Minhas <em>6</em></span><span>Não atribuídas <em>10</em></span><span>Todas <em>16</em></span></div>
-          <div class="am-conv on">
-            <span class="am-ava" style="background:#0c6248">MC</span>
-            <div class="am-conv-main">
-              <span class="am-conv-chan"><i style="background:#25d366"></i>WhatsApp</span>
-              <b>Mariana Costa</b>
-              <p>@equipe-suporte Esta é a quinta cliente…</p>
-              <div class="am-labels"><span class="am-label"><i style="background:#b42318"></i>repasse</span><span class="am-label"><i style="background:#8b5cf6"></i>sistema</span></div>
-            </div>
-            <div class="am-conv-side"><time>há 1 h</time><span class="am-prio">!!</span></div>
-          </div>
-          <div class="am-conv">
-            <span class="am-ava" style="background:#e1306c">CE<span class="am-chan-dot" style="background:#25d366"></span></span>
-            <div class="am-conv-main">
-              <span class="am-conv-chan"><i style="background:#25d366"></i>WhatsApp</span>
-              <b>Carlos Eduardo</b>
-              <p>Oi! Ainda não recebi o produto entregue…</p>
-              <div class="am-labels"><span class="am-label"><i style="background:#22b573"></i>cobrança</span><span class="am-label"><i style="background:#7fd6a8"></i>entrega</span></div>
-            </div>
-            <div class="am-conv-side"><time>há 1 h</time><span class="am-unread">1</span></div>
-          </div>
-          <div class="am-conv">
-            <span class="am-ava" style="background:#3e7cb1">AB</span>
-            <div class="am-conv-main">
-              <span class="am-conv-chan"><i style="background:#f5a623"></i>E-mail</span>
-              <b>Ana Beatriz</b>
-              <p>↩ Sinto muito! Poderia me passar…</p>
-              <div class="am-labels"><span class="am-label"><i style="background:#22b573"></i>cobrança</span><span class="am-label"><i style="background:#ec4899"></i>lead</span></div>
-            </div>
-            <div class="am-conv-side"><time>há 1 h</time><span class="am-prio">!!!</span></div>
-          </div>
-          <div class="am-conv">
-            <span class="am-ava" style="background:#c07f14">LV</span>
-            <div class="am-conv-main">
-              <span class="am-conv-chan"><i style="background:#0c6248"></i>Chat do site</span>
-              <b>Loja Vitrine</b>
-              <p>Oi, meu cartão não está funcionando…</p>
-              <div class="am-labels"><span class="am-label"><i style="background:#22b573"></i>cobrança</span><span class="am-label"><i style="background:#ec4899"></i>lead</span><span class="am-label"><i style="background:#8b5cf6"></i>sistema</span></div>
-            </div>
-            <div class="am-conv-side"><time>há 1 h</time><span class="am-unread">1</span></div>
-          </div>
+          <div id="amConvList"></div>
           <div class="am-more">Carregar mais conversas</div>
         </div>
 
         <!-- conversa aberta -->
         <div class="am-chat">
           <div class="am-chat-head">
-            <span class="am-ava" style="background:#0c6248">MC</span>
-            <span><b>Mariana Costa</b><small>via WhatsApp · <a href="#integracoes">Fechar detalhes</a></small></span>
+            <span class="am-ava" id="amChatAvatar" style="background:#0c6248">MC</span>
+            <span><b id="amChatName">Mariana Costa</b><small><span id="amChatChan">via WhatsApp</span> · <a href="#integracoes">Fechar detalhes</a></small></span>
             <span class="am-resolve">✓ Resolver <span aria-hidden="true">▾</span></span>
           </div>
           <div class="am-chat-tabs"><span class="on">Mensagens</span><span>Painel do cliente</span></div>
-          <div class="am-msgs">
-            <div class="am-banner">Atribuído à <strong>equipe de suporte</strong> por Rafael Almeida <span>· hoje, 09:41</span></div>
-            <div class="am-msg out">
-              <p>Olá, Mariana,</p>
-              <p>Obrigado pelo contato. Vi que sua conta foi bloqueada por falha no pagamento, mas já houve um pagamento confirmado depois das tentativas. Vou desbloquear sua conta agora e abrir uma verificação com nossa equipe.</p>
-              <p>Se precisar de mais alguma coisa, é só chamar por aqui.</p>
-              <small>hoje, 09:48</small>
-            </div>
-            <div class="am-msg note">
-              <p><span class="am-mention">@equipe-suporte</span> Esta é a quinta cliente hoje com dúvida sobre cobrança. Podem verificar com prioridade?</p>
-              <p><span class="am-mention">@Rafael Almeida</span> Por favor, desbloqueie a conta.</p>
-              <small>Nota privada · hoje, 09:49</small>
-            </div>
-          </div>
+          <div class="am-msgs" id="amMsgs" aria-live="polite"></div>
           <div class="am-composer">
             <div class="am-comp-tabs"><span class="on">Responder</span><span class="note-tab">Nota privada</span></div>
             <div class="am-toolbar" aria-hidden="true"><span>B</span><span class="it">I</span><span style="text-decoration:underline">U</span><span>↩</span><span>↪</span><span>☰</span></div>
-            <div class="am-input">Shift + Enter para nova linha. Comece com “/” para selecionar uma resposta salva.</div>
+            <div class="am-quick" aria-label="Respostas salvas">
+              <span>Respostas salvas</span>
+              <button type="button" data-am-quick="Olá! Obrigado pelo contato. Como posso ajudar?">Saudação</button>
+              <button type="button" data-am-quick="Claro! Vou verificar e já retorno com as informações.">Verificando</button>
+              <button type="button" data-am-quick="Perfeito, ficou confirmado. Qualquer dúvida, é só chamar por aqui!">Confirmar</button>
+              <button type="button" data-am-quick="Agradecemos a preferência! Conte sempre com a gente.">Agradecer</button>
+            </div>
+            <textarea class="am-input" id="amInput" rows="2" placeholder="Escreva uma resposta… Enter para enviar, Shift + Enter para nova linha." aria-label="Escreva uma resposta"></textarea>
             <div class="am-comp-foot">
               <span class="am-tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="3"/></svg></span>
               <span class="am-tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 12.5-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8L13 5a3.7 3.7 0 0 1 5.2 5.2l-8.2 8.2a1.8 1.8 0 0 1-2.6-2.6L14.5 8.7"/></svg></span>
               <span class="am-tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
               <span class="am-ai">✦ Assistente de IA</span>
-              <span class="am-send">Enviar (Ctrl + Enter)</span>
+              <button type="button" class="am-send" id="amSend">Enviar <span aria-hidden="true">➤</span></button>
             </div>
           </div>
         </div>
 
         <!-- painel do contato e ações -->
         <div class="am-detail">
-          <span class="am-ava" style="background:#0c6248">MC</span>
-          <h4>Mariana Costa</h4>
-          <p class="am-role">Gerente de operações — Empresa Exemplo</p>
-          <div class="am-detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>mariana@exemplo.com.br</div>
-          <div class="am-detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>+55 11 90000-0000</div>
-          <div class="am-detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9.5 21v-6h5v6"/></svg>Empresa Exemplo</div>
-          <div class="am-detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>São Paulo, Brasil</div>
+          <span class="am-ava" id="amDetailAvatar" style="background:#0c6248">MC</span>
+          <h4 id="amDetailName">Mariana Costa</h4>
+          <p class="am-role" id="amDetailRole">Gerente de operações — Empresa Exemplo</p>
+          <div class="am-detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span id="amDetailEmail">mariana@exemplo.com.br</span></div>
+          <div class="am-detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg><span id="amDetailPhone">+55 11 90000-0000</span></div>
+          <div class="am-detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9.5 21v-6h5v6"/></svg><span id="amDetailCompany">Empresa Exemplo</span></div>
+          <div class="am-detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="amDetailCity">São Paulo, Brasil</span></div>
           <div class="am-actions">
             <h5>Ações da conversa</h5>
             <div class="am-field"><label>Agente atribuído</label>
               <div class="am-select"><span class="am-ava" style="background:#0c6248">RA</span>Rafael Almeida<span class="chev">▾</span></div></div>
             <div class="am-field"><label>Equipe atribuída</label>
-              <div class="am-select"><span class="am-dot" style="background:#3e7cb1"></span>equipe de suporte<span class="chev">▾</span></div></div>
+              <div class="am-select"><span class="am-dot" id="amDetailTeamDot" style="background:#3e7cb1"></span><span id="amDetailTeam">equipe de suporte</span><span class="chev">▾</span></div></div>
             <div class="am-field"><label>Prioridade</label>
-              <div class="am-select"><span class="am-prio">!!</span>Média<span class="chev">▾</span></div></div>
+              <div class="am-select"><span class="am-prio" id="amDetailPrioMark">!!</span><span id="amDetailPriority">Média</span><span class="chev">▾</span></div></div>
             <div class="am-field"><label>Etiquetas da conversa</label>
-              <div class="am-labels"><span class="am-label"><i style="background:#b42318"></i>repasse ✕</span><span class="am-label"><i style="background:#8b5cf6"></i>sistema ✕</span><span class="am-label" style="color:var(--app-link)">+ Adicionar etiquetas</span></div></div>
+              <div class="am-labels" id="amDetailLabels"></div></div>
           </div>
         </div>
       </div>
     </div>
-    <p class="theme-caption"><span class="cap-dot"></span><b id="themeCaptionTitle">Tema claro</b><span id="themeCaptionText">— a mesma caixa de entrada, com conversas, equipes, etiquetas e o contexto do cliente lado a lado.</span></p>
+    <p class="theme-caption"><span class="cap-dot"></span><b id="themeCaptionTitle">Tema claro</b><span id="themeCaptionText">— clique nas conversas e responda no campo de mensagem: o cliente responde de volta, como no uso real.</span></p>
 
     <!-- Flow Builder -->
     <div class="flow-band reveal">
@@ -1491,75 +1401,172 @@ menuBtn.addEventListener("click",function(){
 });
 $$("a",navLinks).forEach(function(a){a.addEventListener("click",function(){navLinks.classList.remove("open")})});
 
-/* ---------- Painel demonstrativo ---------- */
-var convs=[
- {name:"Mariana Costa",chan:"WhatsApp",color:"#25d366",time:"09:41",unread:2,assign:"Atribuído a você",
-  msgs:[["in","Olá! Vi o produto no site e queria saber o prazo de entrega para São Paulo."],
-        ["out","Olá, Mariana! Para a capital, o prazo é de 2 a 3 dias úteis."],
-        ["in","Perfeito! E consigo acompanhar o pedido por aqui mesmo?"]]},
- {name:"Loja Vitrine",chan:"Instagram",color:"#e1306c",time:"09:32",unread:1,assign:"Equipe Vendas",
-  msgs:[["in","Oi! Vocês fazem parceria com lojas para revenda?"],
-        ["out","Olá! Fazemos sim. Posso te passar as condições comerciais?"]]},
- {name:"Carlos Eduardo",chan:"Telegram",color:"#229ed9",time:"09:18",unread:0,assign:"Atribuído a você",
-  msgs:[["in","Bom dia, meu boleto venceu ontem. Conseguem gerar um novo?"],
-        ["out","Bom dia, Carlos! Já gerei a segunda via e enviei para o seu e-mail."],
-        ["in","Recebi, obrigado pela agilidade!"]]},
- {name:"Ana Beatriz",chan:"Site",color:"#c07f14",time:"08:57",unread:3,assign:"Equipe Suporte",
-  msgs:[["in","Estou na página de planos e fiquei com dúvida sobre o suporte multilíngue."],
-        ["out","Oi, Ana! O Druzzo Chat suporta mais de 10 idiomas na interface e no atendimento."]]},
- {name:"Financeiro XYZ",chan:"E-mail",color:"#f5a623",time:"08:40",unread:0,assign:"Equipe Financeiro",
-  msgs:[["in","Segue em anexo o comprovante do pagamento referente a novembro."],
-        ["out","Recebido! Já baixamos aqui e está tudo certo. Obrigado."]]}
+/* ---------- Caixa de entrada interativa (seção Integrações) ---------- */
+var amConvs=[
+ {name:"Mariana Costa",initials:"MC",avatar:"#0c6248",chan:"WhatsApp",chanColor:"#25d366",
+  preview:"@equipe-suporte Esta é a quinta cliente hoje com dúvida sobre cobrança…",
+  labels:[["repasse","#b42318"],["sistema","#8b5cf6"]],prio:"!!",unread:0,typing:false,replyIdx:0,
+  role:"Gerente de operações — Empresa Exemplo",email:"mariana@exemplo.com.br",phone:"+55 11 90000-0000",
+  company:"Empresa Exemplo",city:"São Paulo, Brasil",team:"equipe de suporte",teamColor:"#3e7cb1",priority:"Média",
+  msgs:[
+   {t:"banner",html:'Atribuído à <strong>equipe de suporte</strong> por Rafael Almeida <span>· hoje, 09:41</span>'},
+   {t:"out",time:"hoje, 09:48",ps:["Olá, Mariana,",
+     "Obrigado pelo contato. Vi que sua conta foi bloqueada por falha no pagamento, mas já houve um pagamento confirmado depois das tentativas. Vou desbloquear sua conta agora e abrir uma verificação com nossa equipe.",
+     "Se precisar de mais alguma coisa, é só chamar por aqui."]},
+   {t:"note",time:"Nota privada · hoje, 09:49",raw:true,ps:[
+     '<span class="am-mention">@equipe-suporte</span> Esta é a quinta cliente hoje com dúvida sobre cobrança. Podem verificar com prioridade?',
+     '<span class="am-mention">@Rafael Almeida</span> Por favor, desbloqueie a conta.']}
+  ],
+  replies:["Perfeito, muito obrigada! Vou testar o acesso agora mesmo.",
+           "Entendi! E consigo acompanhar tudo por aqui mesmo?",
+           "Ótimo, agradeço a agilidade no atendimento.",
+           "Combinado! Qualquer coisa, chamo vocês por aqui."]},
+ {name:"Carlos Eduardo",initials:"CE",avatar:"#e1306c",chan:"WhatsApp",chanColor:"#25d366",
+  preview:"Oi! Ainda não recebi o produto entregue na semana passada…",
+  labels:[["cobrança","#22b573"],["entrega","#7fd6a8"]],prio:"",unread:1,typing:false,replyIdx:0,
+  role:"Cliente — compra pelo site",email:"carlos@exemplo.com.br",phone:"+55 21 90000-0000",
+  company:"—",city:"Rio de Janeiro, Brasil",team:"equipe de suporte",teamColor:"#3e7cb1",priority:"Alta",
+  msgs:[
+   {t:"banner",html:'Atribuído à <strong>equipe de suporte</strong> por Rafael Almeida <span>· hoje, 09:30</span>'},
+   {t:"in",time:"hoje, 09:32",ps:["Oi! Ainda não recebi o produto entregue na semana passada. Conseguem verificar o rastreio para mim?"]},
+   {t:"out",time:"hoje, 09:35",ps:["Olá, Carlos! Claro, vou consultar o status da sua entrega agora mesmo e já te retorno por aqui."]}
+  ],
+  replies:["Beleza, fico aguardando. Obrigado!",
+           "Entendi, tomara que chegue ainda hoje.",
+           "Perfeito! Me avisa quando tiver novidade?",
+           "Valeu pelo retorno rápido!"]},
+ {name:"Ana Beatriz",initials:"AB",avatar:"#3e7cb1",chan:"E-mail",chanColor:"#f5a623",
+  preview:"↩ Sinto muito! Poderia me passar o número da fatura…",
+  labels:[["cobrança","#22b573"],["lead","#ec4899"]],prio:"!!!",unread:0,typing:false,replyIdx:0,
+  role:"Analista financeira — Empresa Exemplo",email:"ana@exemplo.com.br",phone:"+55 31 90000-0000",
+  company:"Empresa Exemplo",city:"Belo Horizonte, Brasil",team:"equipe financeira",teamColor:"#7f54b3",priority:"Alta",
+  msgs:[
+   {t:"banner",html:'Atribuído à <strong>equipe financeira</strong> por Rafael Almeida <span>· hoje, 09:12</span>'},
+   {t:"in",time:"hoje, 09:15",ps:["Bom dia, recebi a cobrança em duplicidade neste mês. Vocês podem verificar, por favor?"]},
+   {t:"out",time:"hoje, 09:20",ps:["Sinto muito pelo transtorno, Ana! Poderia me passar o número da fatura para eu verificar agora?"]}
+  ],
+  replies:["Claro! A fatura é a de número 1042.",
+           "Obrigada pela atenção. Fico no aguardo do estorno.",
+           "Perfeito, qualquer documento que precisarem eu envio por aqui.",
+           "Combinado, agradeço o retorno!"]},
+ {name:"Loja Vitrine",initials:"LV",avatar:"#c07f14",chan:"Chat do site",chanColor:"#0c6248",
+  preview:"Oi, meu cartão não está funcionando na hora de finalizar a compra…",
+  labels:[["cobrança","#22b573"],["lead","#ec4899"],["sistema","#8b5cf6"]],prio:"",unread:1,typing:false,replyIdx:0,
+  role:"Loja Vitrine — e-commerce",email:"loja@exemplo.com.br",phone:"+55 41 90000-0000",
+  company:"Loja Vitrine",city:"Curitiba, Brasil",team:"equipe de vendas",teamColor:"#e9a13b",priority:"Média",
+  msgs:[
+   {t:"banner",html:'Atribuído à <strong>equipe de vendas</strong> por Rafael Almeida <span>· hoje, 08:58</span>'},
+   {t:"in",time:"hoje, 09:02",ps:["Oi, meu cartão não está funcionando na hora de finalizar a compra. Podem me ajudar?"]}
+  ],
+  replies:["Vou tentar novamente agora, obrigado!",
+           "Funcionou! Muito obrigado pelo suporte.",
+           "Entendi. E consigo pagar no Pix também?",
+           "Perfeito, compra finalizada por aqui!"]}
 ];
-var convList=$("#convList"),chatMsgs=$("#chatMsgs"),current=0;
-function initials(n){return n.split(" ").map(function(p){return p[0]}).slice(0,2).join("").toUpperCase()}
-function renderList(){
-  convList.innerHTML=convs.map(function(c,i){
-    return '<button type="button" class="conv'+(i===current?" active":"")+'" data-i="'+i+'" role="tab" aria-selected="'+(i===current)+'">'
-      +'<span class="avatar" style="background:'+c.color+'">'+initials(c.name)+'<span class="chan" style="background:'+c.color+'"></span></span>'
-      +'<span class="conv-meta"><b>'+c.name+'</b><span>'+c.chan+' · '+c.msgs[c.msgs.length-1][1]+'</span></span>'
-      +(c.unread?'<span class="unread">'+c.unread+'</span>':'<time>'+c.time+'</time>')
-      +'</button>';
+var amCurrent=0;
+var amListEl=$("#amConvList"),amMsgsEl=$("#amMsgs"),amInputEl=$("#amInput");
+function amEsc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function amLabelsHtml(c){
+  return c.labels.map(function(l){
+    return '<span class="am-label"><i style="background:'+l[1]+'"></i>'+l[0]+'</span>';
   }).join("");
-  $$(".conv",convList).forEach(function(b){b.addEventListener("click",function(){select(+b.dataset.i)})});
 }
-function renderChat(){
-  var c=convs[current];
-  $("#chatAvatar").style.background=c.color;
-  $("#chatAvatar").textContent=initials(c.name);
-  $("#chatName").textContent=c.name;
-  $("#chatChan").textContent="via "+c.chan;
-  $("#chatAssign").textContent=c.assign;
-  chatMsgs.innerHTML=c.msgs.map(function(m){
-    return '<div class="msg '+m[0]+'">'+m[1].replace(/</g,"&lt;")+'<small>'+(m[0]==="out"?"Você · ":"")+c.time+'</small></div>';
+function renderAmList(){
+  amListEl.innerHTML=amConvs.map(function(c,i){
+    var badge=c.unread?'<span class="am-unread">'+c.unread+'</span>'
+      :(c.prio?'<span class="am-prio">'+c.prio+'</span>':'');
+    return '<button type="button" class="am-conv'+(i===amCurrent?" on":"")+'" data-am-i="'+i+'" aria-current="'+(i===amCurrent)+'">'
+      +'<span class="am-ava" style="background:'+c.avatar+'">'+c.initials
+      +(c.chan==="WhatsApp"?'<span class="am-chan-dot" style="background:#25d366"></span>':'')+'</span>'
+      +'<span class="am-conv-main">'
+      +'<span class="am-conv-chan"><i style="background:'+c.chanColor+'"></i>'+c.chan+'</span>'
+      +'<b>'+c.name+'</b><p>'+amEsc(c.preview)+'</p>'
+      +'<span class="am-labels">'+amLabelsHtml(c)+'</span></span>'
+      +'<span class="am-conv-side"><time>há 1 h</time>'+badge+'</span></button>';
   }).join("");
-  chatMsgs.scrollTop=chatMsgs.scrollHeight;
+  $$("[data-am-i]",amListEl).forEach(function(b){
+    b.addEventListener("click",function(){selectAmConv(+b.dataset.amI)});
+  });
 }
-function select(i){current=i;convs[i].unread=0;renderList();renderChat()}
-renderList();renderChat();
-
-function sendMsg(text){
-  if(!text.trim())return;
-  convs[current].msgs.push(["out",text.trim()]);
-  renderList();renderChat();
+function renderAmMsgs(smooth){
+  var c=amConvs[amCurrent];
+  amMsgsEl.innerHTML=c.msgs.map(function(m){
+    if(m.t==="banner")return '<div class="am-banner">'+m.html+'</div>';
+    var body=m.ps.map(function(p){
+      return "<p>"+(m.raw?p:amEsc(p).replace(/\n/g,"<br>"))+"</p>";
+    }).join("");
+    return '<div class="am-msg '+m.t+'">'+body+'<small>'+m.time+'</small></div>';
+  }).join("")
+  +(c.typing?'<div class="am-typing">'+c.name+' está digitando<span class="am-dots"><i></i><i></i><i></i></span></div>':'');
+  amMsgsEl.scrollTo({top:amMsgsEl.scrollHeight,behavior:smooth?"smooth":"auto"});
+}
+function renderAmHeadDetail(){
+  var c=amConvs[amCurrent];
+  var av=$("#amChatAvatar");av.style.background=c.avatar;av.textContent=c.initials;
+  $("#amChatName").textContent=c.name;
+  $("#amChatChan").textContent="via "+c.chan;
+  var dv=$("#amDetailAvatar");dv.style.background=c.avatar;dv.textContent=c.initials;
+  $("#amDetailName").textContent=c.name;
+  $("#amDetailRole").textContent=c.role;
+  $("#amDetailEmail").textContent=c.email;
+  $("#amDetailPhone").textContent=c.phone;
+  $("#amDetailCompany").textContent=c.company;
+  $("#amDetailCity").textContent=c.city;
+  $("#amDetailTeam").textContent=c.team;
+  $("#amDetailTeamDot").style.background=c.teamColor;
+  $("#amDetailPriority").textContent=c.priority;
+  $("#amDetailPrioMark").textContent=c.priority==="Alta"?"!!!":"!!";
+  $("#amDetailLabels").innerHTML=c.labels.map(function(l){
+    return '<span class="am-label"><i style="background:'+l[1]+'"></i>'+l[0]+' ✕</span>';
+  }).join("")+'<span class="am-label" style="color:var(--app-link)">+ Adicionar etiquetas</span>';
+}
+function selectAmConv(i){
+  amCurrent=i;amConvs[i].unread=0;
+  renderAmList();renderAmHeadDetail();renderAmMsgs(false);
+}
+function amSend(text){
+  text=(text||"").trim();
+  if(!text)return;
+  var c=amConvs[amCurrent];
+  c.msgs.push({t:"out",time:"agora",ps:[text]});
+  c.preview="↩ "+text;
+  renderAmList();renderAmMsgs(true);
   setTimeout(function(){
-    convs[current].msgs.push(["in","Entendido, muito obrigado! 🙌"]);
-    renderList();renderChat();
-  },1400);
+    c.typing=true;
+    if(amConvs[amCurrent]===c)renderAmMsgs(true);
+    setTimeout(function(){
+      c.typing=false;
+      var reply=c.replies[c.replyIdx%c.replies.length];c.replyIdx++;
+      c.msgs.push({t:"in",time:"agora",ps:[reply]});
+      c.preview=reply;
+      if(amConvs[amCurrent]===c){renderAmMsgs(true)}
+      else{c.unread=(c.unread||0)+1}
+      renderAmList();
+    },1900+(c.replyIdx%3)*550);
+  },850);
 }
-$$("[data-quick]").forEach(function(b){b.addEventListener("click",function(){sendMsg(b.dataset.quick)})});
-$("#chatForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  var input=$("#chatText");sendMsg(input.value);input.value="";
-});
+if(amListEl&&amMsgsEl){
+  renderAmList();renderAmHeadDetail();renderAmMsgs(false);
+  $("#amSend").addEventListener("click",function(){
+    amSend(amInputEl.value);amInputEl.value="";amInputEl.focus();
+  });
+  amInputEl.addEventListener("keydown",function(e){
+    if(e.key==="Enter"&&!e.shiftKey){
+      e.preventDefault();amSend(amInputEl.value);amInputEl.value="";
+    }
+  });
+  $$("[data-am-quick]").forEach(function(b){
+    b.addEventListener("click",function(){amSend(b.dataset.amQuick)});
+  });
+}
 
 /* ---------- Caixa de entrada: alternância tema claro / escuro ---------- */
 var themeFrame=$("#themeFrame");
 if(themeFrame){
   var themeBtns=$$("[data-set-theme]",themeFrame);
   var captions={
-    light:["Tema claro","— a mesma caixa de entrada, com conversas, equipes, etiquetas e o contexto do cliente lado a lado."],
-    dark:["Tema escuro","— o mesmo painel, em tema escuro, para atender com conforto em qualquer ambiente."]
+    light:["Tema claro","— clique nas conversas e responda no campo de mensagem: o cliente responde de volta, como no uso real."],
+    dark:["Tema escuro","— o mesmo painel interativo, em tema escuro, para atender com conforto em qualquer ambiente."]
   };
   themeBtns.forEach(function(b){
     b.addEventListener("click",function(){
